@@ -1,0 +1,118 @@
+# Arthos – Crypto & NFT Platform
+
+> Live crypto markets, a watchlist, a portfolio tracker and an OpenSea-powered NFT marketplace, all behind one account.
+
+---
+
+## Features
+
+- **Markets**: top coins by market cap with price, 1h/24h/7d change, market cap, volume and a 7-day sparkline. Includes infinite scroll, sortable columns, a filter, trending coins and top gainers.
+- **Coin pages**: interactive price chart (24H / 7D / 30D / 1Y), key stats, all-time high, supply breakdown and project links.
+- **Watchlist**: star coins to track them. The list is saved to your account.
+- **Portfolio**: add coin holdings with quantity and buy price to see current value, profit/loss, 24h change and an allocation chart. NFTs you buy show up here, valued at their collection's floor price.
+- **NFT marketplace**: browse OpenSea collections (top, trending, most owners, new; filter by chain). Collection pages show floor price, volume, owners, items and recent sales. NFT pages show traits, owner and the best listing.
+- **Simulated NFT buying**: "Buy now" records the NFT in your portfolio at OpenSea's current listing price. **Nothing is bought on-chain and no crypto is spent.** The backend looks up the price itself rather than trusting the browser.
+- **Multi-currency**: USD, INR and EUR, plus light and dark themes.
+- **Accounts**: sign up and log in with JWT auth. Every portfolio and watchlist route is scoped to the signed-in user.
+
+## Architecture
+
+```
+React (Vite) ──► CoinGecko API              (coin prices, charts, search)
+      │
+      └────────► Express API ──► Postgres   (users, holdings, watchlist, NFTs)
+                      │
+                      └────────► OpenSea API v2  (NFT data, proxied so the key stays secret)
+```
+
+| Layer | Technologies |
+|-------|-------------|
+| **Frontend** | React 19, TypeScript, Vite, React Router, TanStack Query, Recharts. Tailwind is used for the landing and auth pages; the app pages use a plain-CSS design system. |
+| **Backend** | Node.js, Express 5, Prisma |
+| **Database** | Postgres (NeonDB) |
+| **Auth** | JWT + bcrypt |
+| **Data** | CoinGecko (coins), OpenSea API v2 (NFTs) |
+| **Hosting** | Vercel (frontend), Render/Railway (backend) |
+
+## API
+
+All routes except signup and login need an `Authorization: Bearer <token>` header.
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/auth/signup` | POST | Register (`email`, `password` ≥ 6 chars, `name`) |
+| `/api/auth/login` | POST | Log in and receive a token |
+| `/api/auth/profile` | GET / PUT | Read or update name, email and password |
+| `/api/portfolio/holdings` | GET / POST | List or add coin holdings |
+| `/api/portfolio/holdings/:id` | PUT / DELETE | Edit or remove one of your holdings |
+| `/api/portfolio/nfts` | GET | Your purchased NFTs |
+| `/api/portfolio/nfts/:id` | DELETE | Remove an NFT from your portfolio |
+| `/api/watchlist` | GET / POST | List coin ids or add one (`{ coinId }`) |
+| `/api/watchlist/:coinId` | DELETE | Un-star a coin |
+| `/api/nfts/collections` | GET | Collections (`order_by`, `chain`, `next`) |
+| `/api/nfts/collections/:slug` | GET | Collection details |
+| `/api/nfts/collections/:slug/stats` | GET | Floor price, volume, owners, sales |
+| `/api/nfts/collections/:slug/nfts` | GET | Items in a collection (`next` for paging) |
+| `/api/nfts/collections/:slug/events` | GET | Recent sales |
+| `/api/nfts/nft/:chain/:contract/:tokenId` | GET | One NFT with traits and owners |
+| `/api/nfts/nft/:chain/:contract/:tokenId/listing` | GET | Best listing and its price |
+| `/api/nfts/buy` | POST | Simulated purchase (`{ chain, contract, tokenId }`) |
+
+When `OPENSEA_API_KEY` isn't set, the `/api/nfts/*` routes return `503 { code: "OPENSEA_KEY_MISSING" }` and the NFT pages explain how to add the key.
+
+## Getting started
+
+### Prerequisites
+- Node.js v18+
+- A Postgres database (e.g. a free NeonDB project)
+- Optional: an [OpenSea API key](https://docs.opensea.io/reference/api-keys) for the NFT pages, and a free [CoinGecko Demo key](https://www.coingecko.com/en/api) for higher rate limits
+
+### Environment variables
+
+**`Backend/.env`:**
+```env
+DATABASE_URL=your_postgres_url
+JWT_SECRET=a_long_random_string
+JWT_EXPIRES_IN=7d
+PORT=8080
+OPENSEA_API_KEY=your_opensea_key
+```
+
+**`Frontend/.env`:**
+```env
+VITE_API_URL=http://localhost:8080/api
+VITE_COINGECKO_API_KEY=optional_demo_key
+```
+
+### Run locally
+
+```bash
+# Backend
+cd Backend
+npm install
+npm run db:push   # create/update the database tables from prisma/schema.prisma
+npm run dev
+
+# Frontend (in another terminal)
+cd Frontend
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+### Scripts
+
+| Where | Command | What it does |
+|-------|---------|--------------|
+| Backend | `npm run dev` | Start the API with auto-reload |
+| Backend | `npm start` | Generate the Prisma client and start the API |
+| Backend | `npm run db:push` | Sync the database schema |
+| Frontend | `npm run dev` | Start the dev server |
+| Frontend | `npm run build` | Type-check and build into `dist` |
+| Frontend | `npm test` | Run unit tests (Vitest) |
+| Frontend | `npm run lint` | Run ESLint |
+
+## License
+
+MIT. Not financial advice. Market data from CoinGecko, NFT data from OpenSea.
