@@ -1,0 +1,127 @@
+import { useState } from 'react'
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { useCurrency } from '@/context/CurrencyContext'
+import { useMarketChart } from '@/hooks/useCoins'
+import { useThemeColors } from '@/hooks/useThemeColors'
+import { formatCompactCurrency, formatPrice } from '@/utils/format'
+import ErrorState from './ErrorState'
+import { Skeleton } from './Loader'
+
+const RANGES = [
+  { label: '24H', days: 1 },
+  { label: '7D', days: 7 },
+  { label: '30D', days: 30 },
+  { label: '1Y', days: 365 },
+]
+
+interface Point {
+  t: number
+  p: number
+}
+
+function formatTick(timestamp: number, days: number) {
+  const date = new Date(timestamp)
+  if (days <= 1) return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  if (days <= 30) return date.toLocaleDateString([], { month: 'short', day: 'numeric' })
+  return date.toLocaleDateString([], { month: 'short', year: '2-digit' })
+}
+
+function formatAxisPrice(value: number, currency: string) {
+  return Math.abs(value) >= 1000 ? formatCompactCurrency(value, currency) : formatPrice(value, currency)
+}
+
+interface TooltipProps {
+  active?: boolean
+  payload?: { payload: Point }[]
+  currency: string
+}
+
+function ChartTooltip({ active, payload, currency }: TooltipProps) {
+  if (!active || !payload?.length) return null
+  const { t, p } = payload[0].payload
+  return (
+    <div className="chart-tooltip">
+      <span className="stat-label">
+        {new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
+      </span>
+      <strong>{formatPrice(p, currency)}</strong>
+    </div>
+  )
+}
+
+export default function PriceChart({ coinId }: { coinId: string }) {
+  const [days, setDays] = useState(7)
+  const { currency } = useCurrency()
+  const colors = useThemeColors()
+  const { data, isPending, isError, error, refetch, isPlaceholderData } = useMarketChart(
+    coinId,
+    days,
+  )
+  const points: Point[] = data?.prices?.map(([t, p]) => ({ t, p })) ?? []
+
+  return (
+    <section className="card section-gap">
+      <div className="card-header">
+        <h2 className="card-title">Price chart</h2>
+        <div className="currency-switch" role="group" aria-label="Time range">
+          {RANGES.map((range) => (
+            <button
+              key={range.days}
+              type="button"
+              onClick={() => setDays(range.days)}
+              aria-pressed={days === range.days}
+              className={`currency-btn ${days === range.days ? 'active' : ''}`}
+            >
+              {range.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {isPending ? (
+        <Skeleton className="chart-area" />
+      ) : isError ? (
+        <ErrorState error={error} onRetry={refetch} title="Couldn't load the chart" />
+      ) : (
+        <div className={`chart-area ${isPlaceholderData ? 'is-stale' : ''}`}>
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={points} margin={{ top: 8, right: 0, bottom: 0, left: 0 }}>
+              <CartesianGrid stroke={colors.rule} vertical={false} />
+              <XAxis
+                dataKey="t"
+                type="number"
+                scale="time"
+                domain={['dataMin', 'dataMax']}
+                tickFormatter={(t: number) => formatTick(t, days)}
+                tick={{ fill: colors.muted, fontSize: 12 }}
+                tickLine={false}
+                axisLine={false}
+                minTickGap={48}
+              />
+              <YAxis
+                dataKey="p"
+                domain={['auto', 'auto']}
+                orientation="right"
+                tickFormatter={(value: number) => formatAxisPrice(value, currency)}
+                tick={{ fill: colors.muted, fontSize: 12 }}
+                tickLine={false}
+                axisLine={false}
+                width={84}
+              />
+              <Tooltip content={<ChartTooltip currency={currency} />} cursor={{ stroke: colors.border }} />
+              <Line
+                type="monotone"
+                dataKey="p"
+                stroke={colors.accent}
+                strokeWidth={1.75}
+                dot={false}
+                activeDot={{ r: 3, fill: colors.accent, stroke: colors.bg }}
+                isAnimationActive={false}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+      )}
+    </section>
+  )
+}
