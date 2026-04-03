@@ -1,0 +1,42 @@
+import { useEffect } from 'react'
+import { Outlet, useLocation } from 'react-router-dom'
+import { PortfolioProvider } from '@/context/PortfolioContext'
+import { useTheme } from '@/context/ThemeContext'
+import Navbar from './navbar/Navbar'
+
+// Shell for every signed-in page. The `.tk` wrapper scopes the Tokenomi design system
+// (src/styles/tokenomi.css) so it doesn't touch the Tailwind landing and auth pages.
+export default function TokenomiLayout() {
+  const { pathname } = useLocation()
+  const { choice } = useTheme()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  return (
+    <div className="tk" data-theme={choice ?? undefined}>
+      <PortfolioProvider>
+        <Navbar />
+        <main>
+          <Outlet />
+        </main>
+        <footer className="app-footer">
+          <div className="container">
+            <p className="footer-text">
+              Market data from{' '}
+              <a href="https://www.coingecko.com/" target="_blank" rel="noreferrer">
+                CoinGecko
+              </a>
+              , NFT data from{' '}
+              <a href="https://opensea.io/" target="_blank" rel="noreferrer">
+                OpenSea
+              </a>
+              . NFT purchases are simulated. Not financial advice.
+            </p>
+          </div>
+        </footer>
+      </PortfolioProvider>
+    </div>
+  )
+}
