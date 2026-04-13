@@ -1,0 +1,39 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { BrowserRouter } from 'react-router-dom'
+import './index.css'
+import './styles/tokenomi.css'
+import App from './App.tsx'
+import { CurrencyProvider } from './context/CurrencyContext'
+import { ThemeProvider } from './context/ThemeContext'
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60_000,
+      refetchOnWindowFocus: false,
+      // The free CoinGecko API is rate-limited: don't hammer it after a 429/404,
+      // and retry network failures (often disguised 429s) only once.
+      retry: (failureCount, error) => {
+        const status = (error as { status?: number })?.status
+        if (status === 429 || status === 404) return false
+        return failureCount < (status === 0 ? 1 : 2)
+      },
+    },
+  },
+})
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <ThemeProvider>
+          <CurrencyProvider>
+            <App />
+          </CurrencyProvider>
+        </ThemeProvider>
+      </BrowserRouter>
+    </QueryClientProvider>
+  </StrictMode>,
+)
