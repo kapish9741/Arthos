@@ -1,14 +1,12 @@
 {
-  "name": "backend",
+  "name": "@arthos/api",
   "version": "1.0.0",
-  "description": "",
   "license": "ISC",
-  "author": "",
   "type": "commonjs",
-  "main": "index.js",
   "scripts": {
-    "start": "prisma generate && node index.js",
     "dev": "nodemon index.js",
+    "start": "prisma generate && node index.js",
+    "build": "prisma generate",
     "db:push": "prisma db push"
   },
   "dependencies": {
@@ -23,5 +21,6 @@
   },
   "devDependencies": {
     "nodemon": "^3.1.10"
-  }
+  },
+  "private": true
 }
