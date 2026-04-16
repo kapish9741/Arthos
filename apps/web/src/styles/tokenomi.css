@@ -1,26 +1,34 @@
 /* Tokenomi design system, scoped under .tk so it can't clash with the
    Tailwind/shadcn styles used by the landing and auth pages.
    Generated from cryptoApp's styles.base.css + index.css. */
-/* Design system: ported 1:1 from the Markets page design. */
+/* Arthos black & red palette, matched to the landing page (laser red #FF4444 on black)
+   and checked against a Juice design pass: red is a sparing glow accent, primary
+   actions are white pills, gains stay green so losses don't read as the accent. */
 .tk {
-  --bg: #ffffff;
-  --surface-subtle: #f8f8f8;
-  --ink: #080808;
-  --ink-black: #000000;
-  --muted-nav: #666666;
-  --muted-header: #777777;
-  --muted-updated: #8a918a;
-  --muted-label: #909690;
-  --muted-cell: #999999;
-  --muted-count: #aaaaaa;
-  --rule: #eeeeee;
-  --border-input: #dddddd;
-  --accent: #6156f4;
-  --accent-hover: #5448e0;
-  --gain: #278e63;
-  --gain-dot: #2f9e6a;
-  --loss: #c96a6a;
-  --loss-dot: #e5484d;
+  color-scheme: dark;
+  --bg: #000000;
+  --surface-subtle: #141414;
+  --ink: #ffffff;
+  --ink-black: #ffffff;
+  --muted-nav: #a3a3a3;
+  --muted-header: #888888;
+  --muted-updated: #888888;
+  --muted-label: #888888;
+  --muted-cell: #8a8a8a;
+  --muted-count: #555555;
+  --rule: #1c1c1c;
+  --border-input: #2a2a2a;
+  --accent: #ff4444;
+  --accent-hover: #ff6a6a;
+  --accent-glow: rgba(255, 68, 68, 0.45);
+  --btn-bg: #ffffff;
+  --btn-bg-hover: #e5e5e5;
+  --btn-ink: #000000;
+  --gain: #3fb950;
+  --gain-dot: #3fb950;
+  --loss: #f8514f;
+  --loss-dot: #f8514f;
+  --backdrop: rgba(0, 0, 0, 0.72);
 
   --col-width: 1188px;
   --radius-card: 20px;
@@ -60,8 +68,13 @@
 /* ── Navbar ─────────────────────────────────────────────────────────── */
 .tk .navbar {
   width: 100%;
-  border-bottom: 1px solid var(--rule);
-  background: var(--bg);
+  /* Same glassy bar and faint red edge as the landing page's navbar. */
+  border-bottom: 1px solid rgba(127, 29, 29, 0.35);
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 
 .tk .navbar-inner {
