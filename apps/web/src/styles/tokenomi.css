@@ -978,16 +978,21 @@
   font-size: 13px;
   line-height: 19px;
   font-weight: 500;
-  color: #ffffff;
-  background: var(--accent);
+  color: var(--btn-ink);
+  background: var(--btn-bg);
   border: none;
-  border-radius: var(--radius-control);
+  border-radius: 999px;
   cursor: pointer;
   transition: background-color 150ms ease;
 }
 
 .tk .btn-primary:hover {
-  background: var(--accent-hover);
+  background: var(--btn-bg-hover);
+}
+
+.tk .btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .tk .btn-primary svg, .tk .text-btn svg, .tk .back-link svg {
