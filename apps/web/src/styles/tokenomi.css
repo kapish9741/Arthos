@@ -263,7 +263,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--gain-dot);
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
 }
 
 /* ── Global Market Stats ────────────────────────────────────────────── */
@@ -571,7 +572,7 @@
 }
 
 .tk .star-btn.starred {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .tk .star-btn svg {
