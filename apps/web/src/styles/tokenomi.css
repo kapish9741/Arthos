@@ -1137,9 +1137,12 @@
 }
 
 .tk .empty-panel > svg {
+  /* Tailwind's preflight makes svg display:block, so center it explicitly. */
+  display: block;
+  margin: 0 auto 12px;
   width: 22px;
   height: 22px;
-  color: var(--muted-cell);
+  color: var(--accent);
 }
 
 .tk .empty-panel .error-title {
@@ -1490,65 +1493,6 @@
     padding-left: 16px;
     padding-right: 16px;
   }
-}
-
-/* ── Dark theme ──
-   Follows the system setting unless the navbar toggle has set
-   data-theme="light" or "dark" on the .tk wrapper. */
-.tk {
-  color-scheme: light dark;
-  --backdrop: rgba(8, 8, 8, 0.32);
-}
-
-.tk[data-theme="light"] {
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  .tk:not([data-theme="light"]) {
-    --bg: #0b0b0b;
-    --surface-subtle: #161616;
-    --ink: #f2f2f2;
-    --ink-black: #ffffff;
-    --muted-nav: #a3a3a3;
-    --muted-header: #8f8f8f;
-    --muted-updated: #8a918a;
-    --muted-label: #858b85;
-    --muted-cell: #8a8a8a;
-    --muted-count: #5c5c5c;
-    --rule: #222222;
-    --border-input: #2e2e2e;
-    --accent: #7a71ff;
-    --accent-hover: #8d85ff;
-    --gain: #3fb57f;
-    --gain-dot: #3fb57f;
-    --loss: #e07d7d;
-    --loss-dot: #ef5a5f;
-    --backdrop: rgba(0, 0, 0, 0.6);
-  }
-}
-
-.tk[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0b0b0b;
-  --surface-subtle: #161616;
-  --ink: #f2f2f2;
-  --ink-black: #ffffff;
-  --muted-nav: #a3a3a3;
-  --muted-header: #8f8f8f;
-  --muted-updated: #8a918a;
-  --muted-label: #858b85;
-  --muted-cell: #8a8a8a;
-  --muted-count: #5c5c5c;
-  --rule: #222222;
-  --border-input: #2e2e2e;
-  --accent: #7a71ff;
-  --accent-hover: #8d85ff;
-  --gain: #3fb57f;
-  --gain-dot: #3fb57f;
-  --loss: #e07d7d;
-  --loss-dot: #ef5a5f;
-  --backdrop: rgba(0, 0, 0, 0.6);
 }
 
 .tk .modal-backdrop {
