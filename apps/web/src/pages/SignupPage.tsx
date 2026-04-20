@@ -66,8 +66,8 @@ const SignupPage = () => {
       setTimeout(() => {
         navigate('/markets');
       }, 3000);
-    } catch (err: any) {
-      setError(err.response?.data?.error || err.message || "Signup failed");
+    } catch (err) {
+      setError(apiErrorMessage(err, "Signup failed"));
       console.error('Error:', err);
     } finally {
       setLoading(false);
@@ -75,7 +75,12 @@ const SignupPage = () => {
   };
 
   return (
-    <div className="flex w-[100%] flex-col min-h-screen bg-black relative">
+    <motion.div
+      className="flex w-[100%] flex-col min-h-screen bg-black relative"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
       <div className="absolute inset-0 z-0">
         {initialCanvasVisible && (
           <div className="absolute inset-0">
@@ -83,8 +88,8 @@ const SignupPage = () => {
               animationSpeed={3}
               containerClassName="bg-black"
               colors={[
-                [255, 255, 255],
-                [255, 255, 255],
+                [255, 68, 68],
+                [255, 68, 68],
               ]}
               dotSize={6}
               reverse={false}
