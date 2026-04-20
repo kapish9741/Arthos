@@ -380,8 +380,8 @@ export const SignInPage = ({ className }: SignInPageProps) => {
       setTimeout(() => {
         navigate('/markets');
       }, 3000);
-    } catch (err: any) {
-      setError(err.response?.data?.error || err.message || "Login failed");
+    } catch (err) {
+      setError(apiErrorMessage(err, "Login failed"));
       console.error('Error:', err);
     } finally {
       setLoading(false);
@@ -389,7 +389,12 @@ export const SignInPage = ({ className }: SignInPageProps) => {
   };
 
   return (
-    <div className={cn("flex w-[100%] flex-col min-h-screen bg-black relative", className)}>
+    <motion.div
+      className={cn("flex w-[100%] flex-col min-h-screen bg-black relative", className)}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
       <div className="absolute inset-0 z-0">
         {initialCanvasVisible && (
           <div className="absolute inset-0">
@@ -397,8 +402,8 @@ export const SignInPage = ({ className }: SignInPageProps) => {
               animationSpeed={3}
               containerClassName="bg-black"
               colors={[
-                [255, 255, 255],
-                [255, 255, 255],
+                [255, 68, 68],
+                [255, 68, 68],
               ]}
               dotSize={6}
               reverse={false}
