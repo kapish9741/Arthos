@@ -1,0 +1,49 @@
+/* Markets dashboard + app shell, ported 1:1 from the Juice design (gen_9d-O61E…).
+   Classes carry a j- prefix so they don't collide with the Tokenomi styles. */
+.tk {
+  --j-ground-page: #000000;
+  --j-ground-panel: #020202;
+  --j-surface: #141414;
+  --j-surface-hover: #242424;
+  --j-row-hover: #0f0f0f;
+  --j-border-tab: #1f1f1f;
+  --j-border-panel: #1c1c1c;
+  --j-border-row: #141414;
+  --j-border-row-hover: #2a2a2a;
+  --j-border-page: #242424;
+  --j-border-page-hover: #3a3a3a;
+  --j-ink-primary: #ffffff;
+  --j-ink-muted: #888888;
+  --j-ink-dim: #555555;
+  --j-laser-red: #FF4444;
+  --j-brand-red: #f00000;
+  --j-gain: #3fb950;
+  --j-loss: #f8514f;
+  --j-focus-ring: rgba(110, 174, 121, 0.55);
+  --j-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --j-radius-sm: 5px;
+  --j-radius-md: 6px;
+  --j-radius-pill: 999px;
+
+  /* The rest of the app's cards follow the dashboard's panels. */
+  --radius-card: 6px;
+  --col-width: 1344px;
+}
+
+.tk .j-btn-reset,
+.tk .j-sort-btn,
+.tk .j-tf-btn,
+.tk .j-currency-pill,
+.tk .j-page-btn,
+.tk .j-view-all,
+.tk .j-btn-pill-white,
+.tk .j-icon-btn {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
