@@ -106,3 +106,106 @@
   z-index: 2;
 }
 
+@keyframes jGlowWarm {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Container */
+.tk .j-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Every page starts 26px below the laser beam, the dashboard header's rhythm. */
+.tk main {
+  padding-top: 26px;
+}
+
+.tk main .j-dash-header {
+  padding-top: 0;
+}
+
+/* Top Navbar */
+.tk .j-topbar {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.tk .j-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-width: 0;
+}
+
+.tk .j-wordmark {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 3px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.44px;
+  text-transform: uppercase;
+  color: var(--j-ink-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tk .j-wordmark-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--j-ink-primary);
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.tk .j-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tk .j-nav-link {
+  position: relative;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--j-ink-muted);
+  border: 1px solid transparent;
+  border-radius: var(--j-radius-md);
+  transition: color 140ms ease, background-color 140ms ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tk .j-nav-link:hover {
+  color: var(--j-ink-primary);
+  background-color: var(--j-row-hover);
+}
+
+.tk .j-nav-link.active {
+  color: var(--j-ink-primary);
+  border: 1px solid var(--j-border-tab);
+  background-color: #090909;
+}
+
+.tk .j-nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 1.5px;
+  background: var(--j-laser-red);
+  box-shadow: 0 0 8px var(--j-laser-red);
+}
+
