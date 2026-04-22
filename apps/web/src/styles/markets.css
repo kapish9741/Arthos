@@ -209,3 +209,50 @@
   box-shadow: 0 0 8px var(--j-laser-red);
 }
 
+.tk .j-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tk .j-search-wrap {
+  position: relative;
+  width: 216px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  background: var(--j-surface);
+  border: 1px solid var(--j-border-tab);
+  border-radius: var(--j-radius-pill);
+  padding: 0 12px;
+  gap: 8px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.tk .j-search-wrap:focus-within {
+  border-color: var(--j-border-page-hover);
+  background: #181818;
+}
+
+.tk .j-search-wrap > svg {
+  width: 13px;
+  height: 13px;
+  color: var(--j-ink-muted);
+  flex-shrink: 0;
+}
+
+.tk .j-search-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--j-ink-primary);
+  background: none;
+  border: none;
+  outline: none;
+}
+
+.tk .j-search-input::placeholder {
+  color: var(--j-ink-muted);
+}
+
