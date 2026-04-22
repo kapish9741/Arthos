@@ -302,3 +302,53 @@
   transition: background-color 140ms ease, transform 120ms ease;
 }
 
+.tk .j-btn-pill-white:hover {
+  background: #e6e6e6;
+}
+
+.tk .j-btn-pill-white:active {
+  transform: scale(0.98);
+}
+
+/* Account buttons: same surface pill as the search and currency controls. */
+.tk .j-icon-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--j-surface);
+  border: 1px solid var(--j-border-tab);
+  border-radius: var(--j-radius-pill);
+  color: var(--j-ink-muted);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.tk .j-icon-btn:hover,
+.tk .j-icon-btn.active {
+  color: var(--j-ink-primary);
+  border-color: var(--j-border-page-hover);
+}
+
+.tk .j-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Dashboard Header */
+.tk .j-dash-header {
+  padding: 26px 0 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tk .j-dash-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
