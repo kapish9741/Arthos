@@ -352,3 +352,49 @@
   gap: 12px;
 }
 
+.tk .j-dash-title {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 34px;
+  letter-spacing: -0.84px;
+  color: var(--j-ink-primary);
+}
+
+.tk .j-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--j-radius-pill);
+  background: rgba(255, 68, 68, 0.08);
+  border: 1px solid rgba(255, 68, 68, 0.28);
+  font-family: var(--j-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--j-laser-red);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.tk .j-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--j-laser-red);
+  box-shadow: 0 0 8px var(--j-laser-red);
+  animation: jPulseDot 2s ease-in-out infinite;
+}
+
+@keyframes jPulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.tk .j-dash-stats {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 11.5px;
+  color: var(--j-ink-muted);
+}
+
