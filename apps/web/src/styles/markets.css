@@ -398,3 +398,103 @@
   color: var(--j-ink-muted);
 }
 
+.tk .j-dash-stat-val {
+  font-family: var(--j-font-mono);
+  color: var(--j-ink-primary);
+  margin-left: 5px;
+  font-weight: 500;
+}
+
+/* Market Overview Row */
+.tk .j-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.tk .j-panel {
+  background: var(--j-ground-panel);
+  border: 1px solid var(--j-border-panel);
+  border-radius: var(--j-radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Market Cap Chart Panel */
+.tk .j-chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tk .j-chart-label-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--j-ink-muted);
+  margin-bottom: 6px;
+}
+
+.tk .j-chart-label-row svg {
+  width: 11px;
+  height: 11px;
+  color: var(--j-gain);
+}
+
+.tk .j-chart-label-row svg.down {
+  color: var(--j-loss);
+  transform: rotate(180deg);
+}
+
+.tk .j-chart-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.tk .j-chart-value {
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 40px;
+  letter-spacing: -0.72px;
+  color: var(--j-ink-primary);
+}
+
+.tk .j-chart-delta {
+  font-family: var(--j-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--j-gain);
+}
+
+.tk .j-chart-delta.down {
+  color: var(--j-loss);
+}
+
+.tk .j-tf-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--j-surface);
+  border: 1px solid var(--j-border-tab);
+  border-radius: var(--j-radius-pill);
+  padding: 2px;
+}
+
+.tk .j-tf-btn {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--j-radius-pill);
+  font-family: var(--j-font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--j-ink-muted);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
