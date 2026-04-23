@@ -558,3 +558,56 @@
   transition: opacity 120ms ease;
 }
 
+.tk .j-chart-tooltip.show {
+  opacity: 1;
+}
+
+/* Overview Lists (Trending & Top Gainers) */
+.tk .j-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.tk .j-list-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--j-ink-primary);
+}
+
+.tk .j-view-all {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--j-ink-muted);
+  padding: 4px 6px;
+  border-radius: var(--j-radius-sm);
+  transition: color 140ms ease;
+}
+
+.tk .j-view-all:hover {
+  color: var(--j-ink-primary);
+}
+
+.tk .j-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tk .j-mini-row {
+  height: 54px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: var(--j-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background-color 120ms ease;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+
