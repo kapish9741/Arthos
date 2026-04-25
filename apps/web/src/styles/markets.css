@@ -713,3 +713,49 @@
   white-space: nowrap;
 }
 
+.tk .j-coin-table thead th.num {
+  text-align: right;
+}
+
+.tk .j-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--j-ink-dim);
+  transition: color 120ms ease;
+}
+
+.tk .j-sort-btn:hover,
+.tk .j-sort-btn.active {
+  color: var(--j-ink-primary);
+}
+
+.tk .j-sort-btn svg {
+  width: 10px;
+  height: 10px;
+  opacity: 0.45;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.tk .j-sort-btn.active svg {
+  opacity: 1;
+  color: var(--j-laser-red);
+}
+
+.tk .j-sort-btn.desc svg {
+  transform: rotate(180deg);
+}
+
+.tk .j-coin-table tbody tr {
+  height: 60px;
+  border-bottom: 1px solid var(--j-border-row);
+  transition: background-color 120ms ease;
+  cursor: pointer;
+}
+
+.tk .j-coin-table tbody tr:hover {
+  background-color: var(--j-row-hover);
+}
+
