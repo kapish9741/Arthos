@@ -867,3 +867,48 @@
   }
 }
 
+@media (max-width: 900px) {
+  .tk .j-container {
+    padding: 0 20px;
+  }
+  .tk .j-search-wrap,
+  .tk .j-currency-switch {
+    display: none;
+  }
+  .tk .j-dash-stats {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .tk .j-container {
+    padding: 0 14px;
+  }
+  /* Keep navigation reachable on phones: links drop to a second, scrollable row. */
+  .tk .j-topbar {
+    height: auto;
+    padding: 12px 0 8px;
+    flex-wrap: wrap;
+  }
+  .tk .j-topbar-left {
+    display: contents;
+  }
+  .tk .j-nav-links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .tk .j-overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .tk .j-dash-title {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk .j-laser-glow,
+  .tk .j-live-dot,
+  .tk .j-table-section {
+    animation: none;
+    opacity: 1;
