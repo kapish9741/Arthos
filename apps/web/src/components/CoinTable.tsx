@@ -1,5 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useCurrency } from '@/context/CurrencyContext'
 import type { MarketCoin } from '@/types/coingecko'
+import { formatCompactCurrency, formatPrice } from '@/utils/format'
 import { sortCoins, type SortState } from '@/utils/sortCoins'
 import CoinRow from './CoinRow'
 
