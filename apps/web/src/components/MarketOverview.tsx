@@ -4,12 +4,11 @@ import { Link } from 'react-router-dom'
 import { useCurrency } from '@/context/CurrencyContext'
 import { useGlobalStats, useTrending } from '@/hooks/useCoins'
 import type { MarketCoin } from '@/types/coingecko'
-import { formatCompactCurrency, formatPrice } from '@/utils/format'
+import { formatCompactCurrency, formatPercent } from '@/utils/format'
 import { combinedMarketCapSeries } from '@/utils/marketCapSeries'
-import { convertCurrency } from '@/utils/portfolio'
-import Icon, { type IconName } from './Icon'
+import { CoinBadge, Pct } from './CoinBits'
+import type { CoinSort } from './CoinTable'
 import { Skeleton } from './Loader'
-import PriceChange from './PriceChange'
 
 const LIST_SIZE = 5
 
