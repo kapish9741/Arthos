@@ -22,15 +22,69 @@ const COLUMNS: { key: SortKey; label: string; num?: boolean }[] = [
 
 const COL_WIDTHS = ['5%', '21%', '12%', '9%', '9%', '9%', '13%', '11%', '11%']
 const ASCENDING_FIRST = new Set<SortKey>(['market_cap_rank', 'name'])
+const PER_PAGE = 10
 
-export default function CoinTable({
-  coins,
-  emptyMessage = 'No coins match your current filter.',
-}: {
+// 7-day sparkline: hourly prices averaged into a short trend line, green or red by direction.
+function Sparkline({ prices, up }: { prices?: number[]; up: boolean }) {
+  if (!prices || prices.length < 2) return null
+  const buckets = 24
+  const size = prices.length / buckets
+  const points =
+    prices.length <= buckets
+      ? prices
+      : Array.from({ length: buckets }, (_, i) => {
+          const slice = prices.slice(Math.floor(i * size), Math.floor((i + 1) * size))
+          return slice.reduce((sum, v) => sum + v, 0) / slice.length
+        })
+  const min = Math.min(...points)
+  const range = Math.max(...points) - min || 1
+  const step = 96 / (points.length - 1)
+  const coords = points.map((p, i) => `${(i * step).toFixed(1)},${(26 - ((p - min) / range) * 24).toFixed(1)}`).join(' ')
+  return (
+    <svg className="j-sparkline-svg" viewBox="0 0 96 28" aria-hidden="true">
+      <polyline
+        fill="none"
+        stroke={up ? '#3fb950' : '#f8514f'}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        points={coords}
+      />
+    </svg>
+  )
+}
+
+// Page numbers with ellipses once there are many pages.
+function pageItems(page: number, total: number): (number | 'gap')[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+  const items: (number | 'gap')[] = [1]
+  const start = Math.max(2, page - 1)
+  const end = Math.min(total - 1, page + 1)
+  if (start > 2) items.push('gap')
+  for (let i = start; i <= end; i++) items.push(i)
+  if (end < total - 1) items.push('gap')
+  items.push(total)
+  return items
+}
+
+interface CoinTableProps {
   coins: MarketCoin[]
-  emptyMessage?: string
-}) {
-  const [sort, setSort] = useState<SortState<SortKey>>({ key: 'market_cap_rank', direction: 'asc' })
+  emptyMessage?: ReactNode
+  sort?: SortState<SortKey>
+  onSortChange?: (sort: SortState<SortKey>) => void
+}
+
+export type CoinSort = SortState<SortKey>
+
+export default function CoinTable({ coins, emptyMessage = 'No coins to show.', sort: controlledSort, onSortChange }: CoinTableProps) {
+  const { currency } = useCurrency()
+  const navigate = useNavigate()
+  const [ownSort, setOwnSort] = useState<CoinSort>({ key: 'market_cap_rank', direction: 'asc' })
+  const sort = controlledSort ?? ownSort
+  const [pageState, setPage] = useState({ page: 1, sort })
+
+  // Any sort change returns to the first page.
+  const page = pageState.sort === sort ? pageState.page : 1
   const sorted = useMemo(() => sortCoins(coins, sort), [coins, sort])
 
   const changeSort = (key: SortKey) =>
