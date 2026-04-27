@@ -4,21 +4,23 @@ import { useCurrency } from '@/context/CurrencyContext'
 import type { MarketCoin } from '@/types/coingecko'
 import { formatCompactCurrency, formatPrice } from '@/utils/format'
 import { sortCoins, type SortState } from '@/utils/sortCoins'
-import CoinRow from './CoinRow'
+import { CoinBadge, Pct } from './CoinBits'
+import Icon from './Icon'
 
 type SortKey = keyof MarketCoin & string
 
-const COLUMNS: { key: SortKey; label: string; className?: string }[] = [
-  { key: 'market_cap_rank', label: '#', className: 'col-rank' },
-  { key: 'name', label: 'Token', className: 'col-token' },
-  { key: 'current_price', label: 'Price' },
-  { key: 'price_change_percentage_1h_in_currency', label: '1h %' },
-  { key: 'price_change_percentage_24h_in_currency', label: '24h %' },
-  { key: 'price_change_percentage_7d_in_currency', label: '7d %' },
-  { key: 'market_cap', label: 'Market Cap' },
-  { key: 'total_volume', label: '24h Volume' },
+const COLUMNS: { key: SortKey; label: string; num?: boolean }[] = [
+  { key: 'market_cap_rank', label: '#' },
+  { key: 'name', label: 'Token' },
+  { key: 'current_price', label: 'Price', num: true },
+  { key: 'price_change_percentage_1h_in_currency', label: '1h %', num: true },
+  { key: 'price_change_percentage_24h_in_currency', label: '24h %', num: true },
+  { key: 'price_change_percentage_7d_in_currency', label: '7d %', num: true },
+  { key: 'market_cap', label: 'Market Cap', num: true },
+  { key: 'total_volume', label: 'Volume (24h)', num: true },
 ]
 
+const COL_WIDTHS = ['5%', '21%', '12%', '9%', '9%', '9%', '13%', '11%', '11%']
 const ASCENDING_FIRST = new Set<SortKey>(['market_cap_rank', 'name'])
 
 export default function CoinTable({
