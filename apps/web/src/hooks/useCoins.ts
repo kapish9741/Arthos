@@ -1,4 +1,4 @@
-import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import {
   getCoin,
   getExchangeRates,
@@ -12,10 +12,9 @@ import { useCurrency } from '@/context/CurrencyContext'
 
 const ONE_MINUTE = 60_000
 
-export const MARKETS_PAGE_SIZE = 20
-// Refreshing an infinite list re-fetches every loaded page, so auto-refresh
-// stops once the list is longer than this (the free API is rate-limited).
-const MAX_AUTO_REFRESH_PAGES = 5
+// The dashboard's table, overview chart and top gainers all come from this one request,
+// which keeps the free CoinGecko API well under its rate limit.
+export const TOP_MARKETS_SIZE = 250
 
 export function useInfiniteMarkets() {
   const { currency } = useCurrency()
