@@ -132,9 +132,100 @@ export default function CoinTable({ coins, emptyMessage = 'No coins to show.', s
               })}
               <th className="num">Last 7 Days</th>
             </tr>
+          </thead>
+          <tbody>
+            {rows.length ? (
+              rows.map((coin) => (
+                <tr key={coin.id} onClick={() => navigate(`/coin/${coin.id}`)}>
+                  <td className="j-rank-cell j-tabular">{coin.market_cap_rank ?? '—'}</td>
+                  <td>
+                    <a
+                      href={`/coin/${coin.id}`}
+                      onClick={(event) => {
+                        event.preventDefault()
+                        event.stopPropagation()
+                        navigate(`/coin/${coin.id}`)
+                      }}
+                      className="j-coin-id"
+                      style={{ color: 'inherit', textDecoration: 'none' }}
+                    >
+                      <CoinBadge src={coin.image} />
+                      <span className="j-coin-meta">
+                        <span className="j-coin-name">{coin.name}</span>
+                        <span className="j-coin-ticker">{coin.symbol.toUpperCase()}</span>
+                      </span>
+                    </a>
+                  </td>
+                  <td className="num j-tabular">{formatPrice(coin.current_price, currency)}</td>
+                  <td className="num j-tabular">
+                    <Pct value={coin.price_change_percentage_1h_in_currency} />
+                  </td>
+                  <td className="num j-tabular">
+                    <Pct value={coin.price_change_percentage_24h_in_currency} />
+                  </td>
+                  <td className="num j-tabular">
+                    <Pct value={coin.price_change_percentage_7d_in_currency} />
+                  </td>
+                  <td className="num j-tabular">{formatCompactCurrency(coin.market_cap, currency)}</td>
+                  <td className="num j-tabular">{formatCompactCurrency(coin.total_volume, currency)}</td>
+                  <td className="num">
+                    <Sparkline
+                      prices={coin.sparkline_in_7d?.price}
+                      up={(coin.price_change_percentage_7d_in_currency ?? 0) >= 0}
+                    />
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={9} className="j-empty-state">
+                  {emptyMessage}
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      {totalPages > 1 && (
+        <nav className="j-pagination" aria-label="Table pagination">
+          <button
+            type="button"
+            className="j-page-btn"
+            onClick={() => goTo(current - 1)}
+            disabled={current <= 1}
+            aria-label="Previous page"
+          >
+            <Icon name="chevronLeft" />
+          </button>
+          {pageItems(current, totalPages).map((item, i) =>
+            item === 'gap' ? (
+              <button key={`gap-${i}`} type="button" className="j-page-btn" disabled aria-hidden="true">
+                …
+              </button>
+            ) : (
+              <button
+                key={item}
+                type="button"
+                className={`j-page-btn ${item === current ? 'active' : ''}`}
+                onClick={() => goTo(item)}
+                aria-current={item === current ? 'page' : undefined}
+              >
+                {item}
+              </button>
+            ),
           )}
-        </tbody>
-      </table>
-    </div>
+          <button
+            type="button"
+            className="j-page-btn"
+            onClick={() => goTo(current + 1)}
+            disabled={current >= totalPages}
+            aria-label="Next page"
+          >
+            <Icon name="chevronRight" />
+          </button>
+        </nav>
+      )}
+    </section>
   )
 }
