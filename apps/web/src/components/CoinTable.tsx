@@ -101,48 +101,36 @@ export default function CoinTable({ coins, emptyMessage = 'No coins to show.', s
   }
 
   return (
-    <div className="table-bleed">
-      <table className="market-table" aria-label="Cryptocurrencies by market cap">
-        <thead>
-          <tr>
-            <th className="col-star" scope="col" aria-label="Watchlist" />
-            {COLUMNS.map((column) => {
-              const active = sort.key === column.key
-              return (
-                <th
-                  key={column.key}
-                  scope="col"
-                  className={column.className}
-                  aria-sort={
-                    active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : undefined
-                  }
-                >
-                  <button
-                    type="button"
-                    onClick={() => changeSort(column.key)}
-                    className={`sort-btn ${active ? 'active' : ''}`}
-                  >
-                    {column.label}{' '}
-                    <span className="sort-arrow">
-                      {active ? (sort.direction === 'asc' ? '↑' : '↓') : '↕'}
-                    </span>
-                  </button>
-                </th>
-              )
-            })}
-            <th className="col-spark" scope="col">
-              Last 7 Days
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {sorted.length ? (
-            sorted.map((coin, index) => <CoinRow key={coin.id} coin={coin} index={index} />)
-          ) : (
+    <section className="j-table-section" aria-label="Cryptocurrency prices">
+      <div className="j-table-scroll">
+        <table className="j-coin-table">
+          <colgroup>
+            {COL_WIDTHS.map((width, i) => (
+              <col key={i} style={{ width }} />
+            ))}
+          </colgroup>
+          <thead>
             <tr>
-              <td colSpan={10} className="empty-state">
-                {emptyMessage}
-              </td>
+              {COLUMNS.map((column) => {
+                const active = sort.key === column.key
+                return (
+                  <th
+                    key={column.key}
+                    className={column.num ? 'num' : undefined}
+                    aria-sort={active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : undefined}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => changeSort(column.key)}
+                      className={`j-sort-btn ${active ? 'active' : ''} ${active && sort.direction === 'desc' ? 'desc' : ''}`}
+                    >
+                      {column.label}
+                      <Icon name="chevronUp" />
+                    </button>
+                  </th>
+                )
+              })}
+              <th className="num">Last 7 Days</th>
             </tr>
           )}
         </tbody>
