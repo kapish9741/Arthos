@@ -16,16 +16,13 @@ const ONE_MINUTE = 60_000
 // which keeps the free CoinGecko API well under its rate limit.
 export const TOP_MARKETS_SIZE = 250
 
-export function useInfiniteMarkets() {
+export function useTopMarkets() {
   const { currency } = useCurrency()
-  return useInfiniteQuery({
-    queryKey: ['markets', currency, 'infinite'],
-    queryFn: ({ pageParam }) => getMarkets({ currency, page: pageParam, perPage: MARKETS_PAGE_SIZE }),
-    initialPageParam: 1,
-    getNextPageParam: (lastPage, allPages) =>
-      lastPage.length < MARKETS_PAGE_SIZE ? undefined : allPages.length + 1,
-    refetchInterval: (query) =>
-      (query.state.data?.pages.length ?? 0) <= MAX_AUTO_REFRESH_PAGES ? ONE_MINUTE : false,
+  return useQuery({
+    queryKey: ['markets', currency, 'top', TOP_MARKETS_SIZE],
+    queryFn: () => getMarkets({ currency, perPage: TOP_MARKETS_SIZE }),
+    refetchInterval: ONE_MINUTE,
+    placeholderData: keepPreviousData,
   })
 }
 
@@ -91,24 +88,5 @@ export function useTrending() {
     queryFn: getTrending,
     staleTime: 5 * ONE_MINUTE,
     refetchInterval: 5 * ONE_MINUTE,
-  })
-}
-
-// The free API has no "top gainers" endpoint, so rank the top 250 coins by 24h change.
-export function useTopGainers(count = 5) {
-  const { currency } = useCurrency()
-  return useQuery({
-    queryKey: ['markets', currency, 'top-250'],
-    queryFn: () => getMarkets({ currency, perPage: 250, sparkline: false }),
-    staleTime: 5 * ONE_MINUTE,
-    refetchInterval: 5 * ONE_MINUTE,
-    select: (coins) =>
-      coins
-        .filter((coin) => coin.price_change_percentage_24h_in_currency != null)
-        .sort(
-          (a, b) =>
-            b.price_change_percentage_24h_in_currency! - a.price_change_percentage_24h_in_currency!,
-        )
-        .slice(0, count),
   })
 }
