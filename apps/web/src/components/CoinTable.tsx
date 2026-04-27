@@ -86,13 +86,19 @@ export default function CoinTable({ coins, emptyMessage = 'No coins to show.', s
   // Any sort change returns to the first page.
   const page = pageState.sort === sort ? pageState.page : 1
   const sorted = useMemo(() => sortCoins(coins, sort), [coins, sort])
+  const totalPages = Math.max(1, Math.ceil(sorted.length / PER_PAGE))
+  const current = Math.min(page, totalPages)
+  const rows = sorted.slice((current - 1) * PER_PAGE, current * PER_PAGE)
 
-  const changeSort = (key: SortKey) =>
-    setSort((current) =>
-      current.key === key
-        ? { key, direction: current.direction === 'asc' ? 'desc' : 'asc' }
-        : { key, direction: ASCENDING_FIRST.has(key) ? 'asc' : 'desc' },
-    )
+  const goTo = (next: number) => setPage({ page: next, sort })
+  const changeSort = (key: SortKey) => {
+    const next: CoinSort =
+      sort.key === key
+        ? { key, direction: sort.direction === 'asc' ? 'desc' : 'asc' }
+        : { key, direction: ASCENDING_FIRST.has(key) ? 'asc' : 'desc' }
+    if (onSortChange) onSortChange(next)
+    else setOwnSort(next)
+  }
 
   return (
     <div className="table-bleed">
