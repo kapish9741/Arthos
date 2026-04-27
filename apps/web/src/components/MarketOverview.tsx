@@ -10,13 +10,21 @@ import { CoinBadge, Pct } from './CoinBits'
 import type { CoinSort } from './CoinTable'
 import { Skeleton } from './Loader'
 
-const LIST_SIZE = 5
+const LIST_SIZE = 4
+const EASE = [0.16, 1, 0.3, 1] as const
 
-interface TooltipProps {
-  active?: boolean
-  payload?: { payload: { t: number; v: number } }[]
-  currency: string
-}
+// Overview panels rise in one after another.
+const panelMotion = (index: number) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, delay: 0.12 + index * 0.1, ease: EASE },
+})
+const CHART_TOP = 22
+const CHART_BOTTOM = 154
+const TIMEFRAMES = [
+  { label: '24H', hours: 24 },
+  { label: '7D', hours: Infinity },
+] as const
 
 function ChartTooltip({ active, payload, currency }: TooltipProps) {
   if (!active || !payload?.length) return null
