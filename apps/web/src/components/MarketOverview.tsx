@@ -156,15 +156,29 @@ function MarketCapPanel({ coins }: { coins: MarketCoin[] }) {
   )
 }
 
-function MarketCapCard({ topCoins }: { topCoins?: MarketCoin[] }) {
-  const { currency } = useCurrency()
-  const colors = useThemeColors()
-  const { data, isPending, isError } = useGlobalStats()
-  const series = combinedMarketCapSeries(topCoins ?? [])
-  const up = series.length < 2 || series[series.length - 1].v >= series[0].v
-  const lineColor = up ? colors.gain : colors.loss
+interface MiniItem {
+  id: string
+  name: string
+  symbol: string
+  image?: string
+  change: number | null | undefined
+}
 
-  const stats = data?.data
+function MiniList({
+  index,
+  title,
+  items,
+  isPending,
+  isError,
+  onViewAll,
+}: {
+  index: number
+  title: string
+  items: MiniItem[]
+  isPending: boolean
+  isError: boolean
+  onViewAll: () => void
+}) {
   return (
     <section className="card overview-card">
       {isPending ? (
