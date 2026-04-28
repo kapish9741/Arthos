@@ -254,136 +254,16 @@ export default function MarketOverview({ coins, isPending, isError, onViewAll }:
         items={trendingItems}
         isPending={trending.isPending}
         isError={trending.isError}
+        onViewAll={() => onViewAll({ key: 'total_volume', direction: 'desc' })}
+      />
+      <MiniList
+        index={2}
+        title="Top Gainers"
+        items={gainers}
+        isPending={isPending}
+        isError={isError}
+        onViewAll={() => onViewAll({ key: 'price_change_percentage_24h_in_currency', direction: 'desc' })}
+      />
     </section>
-  )
-}
-
-interface MoverItem {
-  id: string
-  name: string
-  image?: string
-  price: string
-  change: number | null | undefined
-}
-
-interface MoverListProps {
-  title: string
-  icon: IconName
-  items: MoverItem[]
-  isPending: boolean
-  isError: boolean
-  onRetry: () => unknown
-  emptyText: string
-}
-
-function MoverList({ title, icon, items, isPending, isError, onRetry, emptyText }: MoverListProps) {
-  return (
-    <section className="card overview-card">
-      <div className="card-header">
-        <h2 className="card-title overview-title">
-          <Icon name={icon} />
-          {title}
-        </h2>
-      </div>
-      {isPending ? (
-        <div className="mover-list">
-          {Array.from({ length: LIST_SIZE }, (_, i) => (
-            <Skeleton key={i} style={{ height: 32 }} />
-          ))}
-        </div>
-      ) : isError ? (
-        <p className="stat-sub">
-          Couldn't load this list.{' '}
-          <button type="button" className="text-btn" onClick={() => onRetry()}>
-            Try again
-          </button>
-        </p>
-      ) : items.length ? (
-        <ul className="mover-list">
-          {items.map((item) => (
-            <li key={item.id}>
-              <Link to={`/coin/${item.id}`} className="mover-row">
-                <span className="coin-badge" aria-hidden="true">
-                  {item.image && <img src={item.image} alt="" loading="lazy" />}
-                </span>
-                <span className="token-name mover-name">{item.name}</span>
-                <span className="mover-price">{item.price}</span>
-                <span className="mover-change">
-                  <PriceChange value={item.change} />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="stat-sub">{emptyText}</p>
-      )}
-    </section>
-  )
-}
-
-function TrendingCard() {
-  const { currency } = useCurrency()
-  const trending = useTrending()
-  // Trending prices come in USD only; convert for INR/EUR.
-  const needsRates = currency !== 'usd'
-  const rates = useExchangeRates({ enabled: needsRates })
-
-  const items = (trending.data?.coins ?? []).slice(0, LIST_SIZE).map(({ item }) => {
-    const usd = item.data?.price
-    const price = typeof usd === 'number' ? convertCurrency(usd, 'usd', currency, rates.data?.rates) : null
-    return {
-      id: item.id,
-      name: item.name,
-      image: item.small ?? item.thumb,
-      price: formatPrice(price, currency),
-      change: item.data?.price_change_percentage_24h?.[currency] ?? null,
-    }
-  })
-
-  return (
-    <MoverList
-      title="Trending"
-      icon="flame"
-      items={items}
-      isPending={trending.isPending}
-      isError={trending.isError}
-      onRetry={trending.refetch}
-      emptyText="Nothing is trending right now."
-    />
-  )
-}
-
-function TopGainersCard() {
-  const { currency } = useCurrency()
-  const gainers = useTopGainers(LIST_SIZE)
-  const items = (gainers.data ?? []).map((coin) => ({
-    id: coin.id,
-    name: coin.name,
-    image: coin.image,
-    price: formatPrice(coin.current_price, currency),
-    change: coin.price_change_percentage_24h_in_currency,
-  }))
-
-  return (
-    <MoverList
-      title="Top Gainers"
-      icon="trendingUp"
-      items={items}
-      isPending={gainers.isPending}
-      isError={gainers.isError}
-      onRetry={gainers.refetch}
-      emptyText="No gainers in the top 250 right now."
-    />
-  )
-}
-
-export default function MarketOverview({ topCoins }: { topCoins?: MarketCoin[] }) {
-  return (
-    <div className="overview-grid">
-      <MarketCapCard topCoins={topCoins} />
-      <TrendingCard />
-      <TopGainersCard />
-    </div>
   )
 }
