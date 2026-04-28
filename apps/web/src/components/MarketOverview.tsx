@@ -180,73 +180,80 @@ function MiniList({
   onViewAll: () => void
 }) {
   return (
-    <section className="card overview-card">
-      {isPending ? (
-        <Skeleton style={{ height: 52 }} />
-      ) : isError || !stats ? (
-        <p className="stat-sub">Global stats are unavailable right now.</p>
-      ) : (
-        <div className="overview-figures">
-          <div>
-            <div className="stat-value-row">
-              <span className="stat-value">
-                {formatCompactCurrency(stats.total_market_cap[currency], currency)}
-              </span>
-              <PriceChange value={stats.market_cap_change_percentage_24h_usd} variant="stat" />
-            </div>
-            <span className="stat-label">Market Cap</span>
-          </div>
-          <div>
-            <div className="stat-value-row">
-              <span className="stat-value">
-                {formatCompactCurrency(stats.total_volume[currency], currency)}
-              </span>
-            </div>
-            <span className="stat-label">24h Trading Volume</span>
-          </div>
-        </div>
-      )}
-
-      <div className="overview-chart">
-        {series.length > 1 ? (
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={series} margin={{ top: 8, right: 0, bottom: 0, left: 0 }}>
-              <XAxis dataKey="t" type="number" domain={['dataMin', 'dataMax']} hide />
-              <YAxis
-                dataKey="v"
-                domain={['auto', 'auto']}
-                orientation="right"
-                tickFormatter={(value: number) => formatCompactCurrency(value, currency)}
-                tick={{ fill: colors.muted, fontSize: 11 }}
-                tickLine={false}
-                axisLine={false}
-                width={64}
-                tickCount={4}
-              />
-              <Tooltip content={<ChartTooltip currency={currency} />} cursor={{ stroke: colors.border }} />
-              <Line
-                type="monotone"
-                dataKey="v"
-                stroke={lineColor}
-                strokeWidth={1.75}
-                dot={false}
-                isAnimationActive={false}
-              />
-            </LineChart>
-          </ResponsiveContainer>
+    <motion.article className="j-panel" {...panelMotion(index)}>
+      <div className="j-list-head">
+        <h2 className="j-list-title">{title}</h2>
+        <button type="button" className="j-view-all" onClick={onViewAll}>
+          View All
+        </button>
+      </div>
+      <div className="j-mini-list">
+        {isPending ? (
+          Array.from({ length: LIST_SIZE }, (_, i) => <Skeleton key={i} style={{ height: 54 }} />)
+        ) : isError ? (
+          <p className="j-empty-state" style={{ padding: '24px 0' }}>
+            Couldn't load this list.
+          </p>
         ) : (
-          <Skeleton style={{ height: '100%' }} />
+          items.map((item) => (
+            <Link key={item.id} to={`/coin/${item.id}`} className="j-mini-row">
+              <span className="j-coin-id">
+                <CoinBadge src={item.image} />
+                <span className="j-coin-meta">
+                  <span className="j-coin-name">{item.name}</span>
+                  <span className="j-coin-ticker">{item.symbol.toUpperCase()}</span>
+                </span>
+              </span>
+              <Pct value={item.change} />
+            </Link>
+          ))
         )}
       </div>
-      <div className="overview-footnote">
-        <span className="stat-label">Top {topCoins?.length || 20} coins by market cap · 7 days</span>
-        {stats && (
-          <span className="stat-sub">
-            BTC {(stats.market_cap_percentage.btc ?? 0).toFixed(1)}% · ETH{' '}
-            {(stats.market_cap_percentage.eth ?? 0).toFixed(1)}%
-          </span>
-        )}
-      </div>
+    </motion.article>
+  )
+}
+
+interface MarketOverviewProps {
+  coins: MarketCoin[]
+  isPending: boolean
+  isError: boolean
+  onViewAll: (sort: CoinSort) => void
+}
+
+export default function MarketOverview({ coins, isPending, isError, onViewAll }: MarketOverviewProps) {
+  const { currency } = useCurrency()
+  const trending = useTrending()
+
+  const trendingItems = (trending.data?.coins ?? []).slice(0, LIST_SIZE).map(({ item }) => ({
+    id: item.id,
+    name: item.name,
+    symbol: item.symbol,
+    image: item.small ?? item.thumb,
+    change: item.data?.price_change_percentage_24h?.[currency] ?? null,
+  }))
+
+  // The free API has no "top gainers" endpoint, so rank the loaded top 250 by 24h change.
+  const gainers = coins
+    .filter((c) => c.price_change_percentage_24h_in_currency != null)
+    .sort((a, b) => b.price_change_percentage_24h_in_currency! - a.price_change_percentage_24h_in_currency!)
+    .slice(0, LIST_SIZE)
+    .map((c) => ({
+      id: c.id,
+      name: c.name,
+      symbol: c.symbol,
+      image: c.image,
+      change: c.price_change_percentage_24h_in_currency,
+    }))
+
+  return (
+    <section className="j-overview-grid" aria-label="Market overview">
+      <MarketCapPanel coins={coins} />
+      <MiniList
+        index={1}
+        title="Trending"
+        items={trendingItems}
+        isPending={trending.isPending}
+        isError={trending.isError}
     </section>
   )
 }
