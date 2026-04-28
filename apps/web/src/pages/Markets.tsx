@@ -1,15 +1,10 @@
-import { useMemo, useState } from 'react'
-import CoinTable from '@/components/CoinTable'
+import { useRef, useState } from 'react'
+import CoinTable, { type CoinSort } from '@/components/CoinTable'
 import ErrorState from '@/components/ErrorState'
-import Icon from '@/components/Icon'
 import { TableSkeleton } from '@/components/Loader'
 import MarketOverview from '@/components/MarketOverview'
-import PriceChange from '@/components/PriceChange'
 import { useCurrency } from '@/context/CurrencyContext'
-import { usePortfolio } from '@/context/PortfolioContext'
-import { MARKETS_PAGE_SIZE, useGlobalStats, useInfiniteMarkets } from '@/hooks/useCoins'
-import { useNow } from '@/hooks/useNow'
-import { useOnVisible } from '@/hooks/useOnVisible'
+import { useGlobalStats, useTopMarkets } from '@/hooks/useCoins'
 import { formatCompactCurrency } from '@/utils/format'
 
 function timeAgo(timestamp: number, now: number) {
