@@ -7,45 +7,24 @@ import { useCurrency } from '@/context/CurrencyContext'
 import { useGlobalStats, useTopMarkets } from '@/hooks/useCoins'
 import { formatCompactCurrency } from '@/utils/format'
 
-function timeAgo(timestamp: number, now: number) {
-  const minutes = Math.floor((now - timestamp) / 60_000)
-  return minutes < 1 ? 'just now' : `${minutes}m ago`
-}
-
-// "The global crypto market cap today is $1.66T, a -5.47% change in the last 24 hours."
-function MarketSummary() {
-  const { currency } = useCurrency()
-  const { data } = useGlobalStats()
-  if (!data) return null
-  const stats = data.data
+function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <p className="page-subtitle">
-      The global crypto market cap today is{' '}
-      {formatCompactCurrency(stats.total_market_cap[currency], currency)}, a{' '}
-      <PriceChange value={stats.market_cap_change_percentage_24h_usd} /> change in the last 24
-      hours.
-    </p>
+    <span>
+      {label}
+      <span className="j-dash-stat-val">{value}</span>
+    </span>
   )
 }
 
 export default function Markets() {
-  const [filter, setFilter] = useState('')
-  const [watchlistOnly, setWatchlistOnly] = useState(false)
-  const { watchlist } = usePortfolio()
-  const now = useNow()
+  const { currency } = useCurrency()
+  const global = useGlobalStats()
+  const markets = useTopMarkets()
+  const [sort, setSort] = useState<CoinSort>({ key: 'market_cap_rank', direction: 'asc' })
+  const tableRef = useRef<HTMLDivElement>(null)
 
-  const {
-    data,
-    isPending,
-    isError,
-    error,
-    refetch,
-    dataUpdatedAt,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    isFetchNextPageError,
-  } = useInfiniteMarkets()
+  const stats = global.data?.data
+  const coins = markets.data ?? []
 
   // Pages can overlap if ranks shift between requests, so keep the first copy of each coin.
   const loaded = useMemo(() => {
