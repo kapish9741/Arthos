@@ -7,11 +7,11 @@ import Icon from './Icon'
 interface CoinSearchProps {
   onSelect: (coin: SearchCoin) => void
   placeholder?: string
-  // "nav" uses the navbar search box; "field" the filter-style input used in forms.
-  variant?: 'nav' | 'field'
+  // "pill" is the navbar search; "field" the filter-style input used in forms.
+  variant?: 'pill' | 'field'
 }
 
-export default function CoinSearch({ onSelect, placeholder = 'Search coins...', variant = 'nav' }: CoinSearchProps) {
+export default function CoinSearch({ onSelect, placeholder = 'Search coins...', variant = 'pill' }: CoinSearchProps) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
@@ -45,7 +45,7 @@ export default function CoinSearch({ onSelect, placeholder = 'Search coins...', 
   }
 
   return (
-    <div className={variant === 'nav' ? 'search-box' : 'filter-box full'}>
+    <div className={variant === 'pill' ? 'j-search-wrap' : 'filter-box full'}>
       <Icon name="search" />
       <input
         type="search"
@@ -64,7 +64,7 @@ export default function CoinSearch({ onSelect, placeholder = 'Search coins...', 
         aria-expanded={showList}
         aria-controls={listId}
         aria-autocomplete="list"
-        className={variant === 'nav' ? 'search-input' : 'filter-input'}
+        className={variant === 'pill' ? 'j-search-input' : 'filter-input'}
       />
       {showList && (
         <ul id={listId} role="listbox" className="search-results">
