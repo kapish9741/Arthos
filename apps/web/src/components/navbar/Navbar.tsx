@@ -44,38 +44,37 @@ const Navbar = () => {
           </div>
         </div>
 
-        <div className="nav-right">
-          <CoinSearch onSelect={(coin) => navigate(`/coin/${coin.id}`)} />
-          <div className="currency-switch" role="group" aria-label="Currency">
+        <div className="j-topbar-right">
+          <CoinSearch variant="pill" onSelect={(coin) => navigate(`/coin/${coin.id}`)} />
+          <div className="j-currency-switch" role="group" aria-label="Display currency">
             {(Object.entries(CURRENCIES) as [CurrencyCode, { label: string }][]).map(([code, { label }]) => (
               <button
                 key={code}
                 type="button"
                 onClick={() => setCurrency(code)}
                 aria-pressed={currency === code}
-                className={`currency-btn ${currency === code ? 'active' : ''}`}
+                className={`j-currency-pill ${currency === code ? 'active' : ''}`}
               >
                 {label}
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="theme-toggle"
-            aria-label={`Switch to ${nextTheme} theme`}
-            title={`Switch to ${nextTheme} theme`}
+          <Link to="/portfolio?add=1" className="j-btn-pill-white">
+            Add holding
+          </Link>
+          <NavLink
+            to="/profile"
+            className={({ isActive }) => `j-icon-btn ${isActive ? 'active' : ''}`}
+            aria-label="Profile"
+            title="Profile"
           >
-            <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
-          </button>
-          <NavLink to="/profile" className="theme-toggle" aria-label="Profile" title="Profile">
             <Icon name="user" />
           </NavLink>
-          <button type="button" onClick={logout} className="theme-toggle" aria-label="Log out" title="Log out">
+          <button type="button" onClick={logout} className="j-icon-btn" aria-label="Log out" title="Log out">
             <Icon name="logOut" />
           </button>
         </div>
-      </div>
+      </nav>
     </header>
   )
 }
