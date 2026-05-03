@@ -1,21 +1,18 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useCurrency } from '@/context/CurrencyContext'
-import { useTheme } from '@/context/ThemeContext'
 import { authApi } from '@/lib/api'
 import type { CurrencyCode } from '@/types/coingecko'
 import { CURRENCIES } from '@/utils/format'
 import CoinSearch from '../CoinSearch'
 import Icon from '../Icon'
 
-const navLinkClass = ({ isActive }: { isActive: boolean }) => `nav-link ${isActive ? 'active' : ''}`
+const navLinkClass = ({ isActive }: { isActive: boolean }) => `j-nav-link ${isActive ? 'active' : ''}`
 
 const Navbar = () => {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { currency, setCurrency } = useCurrency()
-  const { theme, toggleTheme } = useTheme()
-  const nextTheme = theme === 'dark' ? 'light' : 'dark'
 
   const logout = () => {
     authApi.logout()
@@ -25,17 +22,13 @@ const Navbar = () => {
   }
 
   return (
-    <header className="navbar">
-      <div className="container navbar-inner">
-        <div className="nav-left">
-          <Link to="/markets" className="brand" aria-label="Arthos Home">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 3.5a8.5 8.5 0 1 0 8.2 10.7" strokeWidth="2.6" strokeLinecap="round" />
-              <path d="M12 7.5a4.5 4.5 0 1 1-4.2 6" strokeWidth="2.6" strokeLinecap="round" />
-            </svg>
-            <span>Arthos</span>
+    <header className="j-container">
+      <nav className="j-topbar" aria-label="Primary">
+        <div className="j-topbar-left">
+          <Link to="/markets" className="j-wordmark" aria-label="Arthos Home">
+            ARTHOS<span className="j-wordmark-dot" aria-hidden="true" />
           </Link>
-          <nav className="nav-links" aria-label="Primary">
+          <div className="j-nav-links">
             <NavLink to="/markets" className={navLinkClass}>
               Markets
             </NavLink>
@@ -48,7 +41,7 @@ const Navbar = () => {
             <NavLink to="/portfolio" className={navLinkClass}>
               Portfolio
             </NavLink>
-          </nav>
+          </div>
         </div>
 
         <div className="nav-right">
