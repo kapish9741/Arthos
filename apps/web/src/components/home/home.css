@@ -1,0 +1,45 @@
+/* Home page sections below the hero, ported 1:1 from the Juice design (gen_oFYh…).
+   Scoped under .home-j so they cannot touch the hero or the app. */
+  .home-j {
+    --ground-page: #000000;
+    --ground-band: #010101;
+    --ground-panel: #020202;
+    --surface: #141414;
+    --surface-hover: #242424;
+    --row-hover: #0f0f0f;
+    --border-tab: #1f1f1f;
+    --border-panel: #1c1c1c;
+    --border-row: #141414;
+    --border-row-hover: #2a2a2a;
+    --border-page: #242424;
+    --border-page-hover: #3a3a3a;
+    --ink-primary: #ffffff;
+    --ink-muted: #888888;
+    --ink-dim: #555555;
+    --laser-red: #FF4444;
+    --brand-red: #f00000;
+    --gain: #3fb950;
+    --loss: #f8514f;
+    --chart-line: #5eb677;
+    --chart-fill-top: #173a20;
+    --chart-fill-bottom: #0a150c;
+    --focus-ring: rgba(110, 174, 121, 0.55);
+    --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --radius-sm: 5px;
+    --radius-md: 6px;
+    --radius-lg: 12px;
+    --radius-pill: 999px;
+  }
+
+  .home-j *, .home-j *::before, .home-j *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .home-j {
+    scroll-behavior: smooth;
+  }
+
