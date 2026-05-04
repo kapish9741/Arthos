@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import AllocationChart from '@/components/AllocationChart'
 import ErrorState from '@/components/ErrorState'
 import HoldingForm from '@/components/HoldingForm'
@@ -55,6 +55,15 @@ export default function Portfolio() {
   } = usePortfolio()
   // null = closed, 'new' = adding, otherwise the holding being edited
   const [editing, setEditing] = useState<Holding | 'new' | null>(null)
+
+  // The navbar's "Add holding" button links here with ?add=1.
+  const [searchParams, setSearchParams] = useSearchParams()
+  useEffect(() => {
+    if (searchParams.get('add') === '1') {
+      setEditing('new')
+      setSearchParams({}, { replace: true })
+    }
+  }, [searchParams, setSearchParams])
 
   const markets = useCoinsByIds(holdings.map((h) => h.coinId))
   const floors = useCollectionFloors(nftHoldings.map((n) => n.collectionSlug))
