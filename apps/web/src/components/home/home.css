@@ -193,3 +193,49 @@
     background: #e6e6e6;
   }
 
+  .home-j .btn-pill-white:active {
+    transform: scale(0.98);
+  }
+
+  .home-j .btn-pill-outline {
+    height: 44px;
+    padding: 0 26px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: var(--ink-primary);
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+  }
+
+  .home-j .btn-pill-outline:hover {
+    border-color: rgba(255, 255, 255, 0.48);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .home-j .btn-pill-outline:active {
+    transform: scale(0.98);
+  }
+
+  .home-j .btn-lg {
+    height: 44px;
+    padding: 0 26px;
+    font-size: 14px;
+  }
+
+  /* =========================================================
+     HERO SECTION — BLACK + RED LASER BEAM (#FF4444)
+     ========================================================= */
+  .home-j .hero {
+    position: relative;
+    padding: 156px 0 88px;
+    text-align: center;
+    overflow: hidden;
+  }
+
