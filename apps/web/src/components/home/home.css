@@ -43,3 +43,105 @@
     scroll-behavior: smooth;
   }
 
+  .home-j, .home-j {
+    background-color: var(--ground-page);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  .home-j h1, .home-j h2, .home-j h3, .home-j h4 {
+    font-family: var(--font-display);
+  }
+
+  .home-j button, .home-j input {
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    outline: none;
+  }
+
+  .home-j button {
+    cursor: pointer;
+  }
+
+  .home-j a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .home-j button:focus-visible, .home-j input:focus-visible, .home-j a:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .home-j .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .home-j .container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* =========================================================
+     GLASSMORPHIC NAVBAR
+     ========================================================= */
+  .home-j .site-header {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 0 24px;
+    pointer-events: none;
+  }
+
+  .home-j .glass-nav {
+    pointer-events: auto;
+    max-width: 1060px;
+    margin: 0 auto;
+    height: 58px;
+    padding: 0 12px 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(12, 12, 12, 0.68);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  }
+
+  .home-j .wordmark {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 3px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1.44px;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+    white-space: nowrap;
+  }
+
+  .home-j .wordmark-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--ink-primary);
+    display: inline-block;
+    margin-top: 3px;
+  }
+
