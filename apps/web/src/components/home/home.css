@@ -433,3 +433,49 @@
     gap: 10px;
   }
 
+  .home-j .search-wrap {
+    position: relative;
+    width: 196px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border-tab);
+    border-radius: var(--radius-pill);
+    padding: 0 11px;
+    gap: 7px;
+  }
+
+  .home-j .search-wrap:focus-within {
+    border-color: var(--border-page-hover);
+    background: #181818;
+  }
+
+  .home-j .search-wrap svg {
+    width: 12px;
+    height: 12px;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .home-j .search-input {
+    width: 100%;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .home-j .search-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .home-j .currency-switch {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border-tab);
+    border-radius: var(--radius-pill);
+    padding: 2px;
+    gap: 2px;
+  }
+
