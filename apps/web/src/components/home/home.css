@@ -1209,3 +1209,51 @@
     color: var(--ink-primary);
   }
 
+  .home-j .alloc-bar {
+    height: 8px;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+    margin-bottom: 12px;
+  }
+
+  .home-j .alloc-legend {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+  }
+
+  .home-j .alloc-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  .home-j .holding-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-top: 1px solid var(--border-row);
+    font-size: 12.5px;
+  }
+
+  .home-j .holding-right {
+    text-align: right;
+  }
+
+  /* =========================================================
+     FINAL CTA & FOOTER
+     ========================================================= */
+  .home-j .cta-section {
+    padding: 88px 0 96px;
+    border-top: 1px solid var(--border-row);
+  }
+
