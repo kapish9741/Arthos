@@ -48,3 +48,102 @@
           </div>
         </div>
 
+        <!-- Overview Row -->
+        <div class="overview-grid">
+          <article class="panel panel-chart">
+            <div class="chart-head">
+              <div>
+                <div class="chart-label-row">
+                  <span id="chartTitle">Market Cap (USD)</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 15 12 9 18 15"></polyline></svg>
+                </div>
+                <div class="chart-value-row">
+                  <div class="chart-value tabular" id="marketCapValue">2.0T</div>
+                  <span class="chart-delta tabular">+2.48%</span>
+                </div>
+              </div>
+              <div class="tf-group" role="group" aria-label="Market cap timeframe">
+                <button type="button" class="tf-btn" data-tf="24H">24H</button>
+                <button type="button" class="tf-btn active" data-tf="7D">7D</button>
+                <button type="button" class="tf-btn" data-tf="1M">1M</button>
+                <button type="button" class="tf-btn" data-tf="1Y">1Y</button>
+              </div>
+            </div>
+
+            <div class="chart-stage">
+              <svg class="chart-svg" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Global crypto market cap chart">
+                <defs>
+                  <linearGradient id="capFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#173a20" stop-opacity="0.9"></stop>
+                    <stop offset="75%" stop-color="#0a150c" stop-opacity="0.4"></stop>
+                    <stop offset="100%" stop-color="#020202" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <g stroke="#141414" stroke-width="1">
+                  <line x1="0" y1="20" x2="600" y2="20"></line>
+                  <line x1="0" y1="60" x2="600" y2="60"></line>
+                  <line x1="0" y1="100" x2="600" y2="100"></line>
+                  <line x1="0" y1="140" x2="600" y2="140"></line>
+                </g>
+                <path id="capArea" fill="url(#capFill)" d=""></path>
+                <path id="capLine" class="chart-line-path" d=""></path>
+                <circle id="capEndDot" cx="596" cy="34" r="3.5" fill="#3fb950"></circle>
+              </svg>
+              <div class="chart-axis tabular">
+                <span>1.8T</span>
+                <span>1.9T</span>
+                <span>2.0T</span>
+                <span>2.1T</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="list-head">
+              <h3 class="list-title">Trending</h3>
+              <button type="button" class="view-all" data-filter="trending">View All</button>
+            </div>
+            <div class="mini-list" id="trendingList"></div>
+          </article>
+
+          <article class="panel">
+            <div class="list-head">
+              <h3 class="list-title">Top Gainers</h3>
+              <button type="button" class="view-all" data-filter="gainers">View All</button>
+            </div>
+            <div class="mini-list" id="gainersList"></div>
+          </article>
+        </div>
+
+        <!-- Sortable Coin Table -->
+        <div class="table-scroll">
+          <table class="coin-table">
+            <colgroup>
+              <col style="width: 5%">
+              <col style="width: 21%">
+              <col style="width: 12%">
+              <col style="width: 9%">
+              <col style="width: 9%">
+              <col style="width: 9%">
+              <col style="width: 13%">
+              <col style="width: 11%">
+              <col style="width: 11%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th><button type="button" class="sort-btn active" data-sort="rank">#</button></th>
+                <th><button type="button" class="sort-btn" data-sort="name">Token</button></th>
+                <th class="num"><button type="button" class="sort-btn" data-sort="price">Price</button></th>
+                <th class="num"><button type="button" class="sort-btn" data-sort="h1">1h %</button></th>
+                <th class="num"><button type="button" class="sort-btn" data-sort="h24">24h %</button></th>
+                <th class="num"><button type="button" class="sort-btn" data-sort="d7">7d %</button></th>
+                <th class="num"><button type="button" class="sort-btn" data-sort="mcap">Market Cap</button></th>
+                <th class="num"><button type="button" class="sort-btn" data-sort="vol">Volume (24h)</button></th>
+                <th class="num">Last 7 Days</th>
+              </tr>
+            </thead>
+            <tbody id="coinTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
