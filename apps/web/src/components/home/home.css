@@ -1257,3 +1257,55 @@
     border-top: 1px solid var(--border-row);
   }
 
+  .home-j .cta-box {
+    position: relative;
+    background: var(--ground-panel);
+    border: 1px solid var(--border-panel);
+    border-radius: var(--radius-lg);
+    padding: 64px 32px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .home-j .cta-box .laser-beam {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .home-j .cta-title {
+    font-size: clamp(26px, 3.4vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+  }
+
+  .home-j .cta-sub {
+    max-width: 540px;
+    margin: 0 auto 30px;
+    font-size: 15px;
+    color: var(--ink-muted);
+  }
+
+  .home-j .site-footer {
+    border-top: 1px solid var(--border-row);
+    padding: 36px 0 44px;
+  }
+
+  .home-j .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .home-j .footer-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
