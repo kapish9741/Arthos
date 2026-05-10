@@ -102,3 +102,55 @@ export function initHomeDemo() {
       return (a[state.sortKey] - b[state.sortKey]) * mul;
     });
 
+    const tbody = document.getElementById('coinTableBody');
+    tbody.innerHTML = list.map(c => `
+      <tr>
+        <td class="rank-cell tabular">${c.rank}</td>
+        <td><div class="coin-id">${badgeSvg(c)}<div class="coin-meta"><span class="coin-name">${c.name}</span><span class="coin-ticker">${c.ticker}</span></div></div></td>
+        <td class="num tabular">${formatPrice(c.price)}</td>
+        <td class="num tabular">${formatPct(c.h1)}</td>
+        <td class="num tabular">${formatPct(c.h24)}</td>
+        <td class="num tabular">${formatPct(c.d7)}</td>
+        <td class="num tabular">${formatMillions(c.mcap)}</td>
+        <td class="num tabular">${formatMillions(c.vol)}</td>
+        <td class="num">${sparklineSvg(c.spark, c.d7 >= 0)}</td>
+      </tr>
+    `).join('');
+  }
+
+  function drawCapChart() {
+    const pts = CHART_SERIES[state.tf];
+    const step = 596 / (pts.length - 1);
+    const lineD = pts.map((y, i) => `${i === 0 ? 'M' : 'L'} ${(i * step).toFixed(1)} ${y}`).join(' ');
+    document.getElementById('capLine').setAttribute('d', lineD);
+    document.getElementById('capArea').setAttribute('d', `${lineD} L 596 150 L 0 150 Z`);
+    document.getElementById('capEndDot').setAttribute('cy', String(pts[pts.length - 1]));
+  }
+
+  function drawBtcChart() {
+    const pts = BTC_SERIES[state.coinTf];
+    const step = 500 / (pts.length - 1);
+    const lineD = pts.map((y, i) => `${i === 0 ? 'M' : 'L'} ${(i * step).toFixed(1)} ${y}`).join(' ');
+    document.getElementById('btcLine').setAttribute('d', lineD);
+    document.getElementById('btcArea').setAttribute('d', `${lineD} L 500 130 L 0 130 Z`);
+  }
+
+  // Events
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    state.search = e.target.value;
+    renderTable();
+  });
+
+  document.querySelectorAll('.currency-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.currency-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.currency = btn.dataset.currency;
+      const cur = CURRENCY[state.currency];
+      document.getElementById('chartTitle').textContent = `Market Cap (${state.currency})`;
+      document.getElementById('marketCapValue').textContent = cur.capLabel;
+      document.getElementById('globalVol').textContent = cur.volLabel;
+      renderTable();
+    });
+  });
+
