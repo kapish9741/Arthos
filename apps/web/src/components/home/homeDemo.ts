@@ -154,3 +154,60 @@ export function initHomeDemo() {
     });
   });
 
+  document.querySelectorAll('.tf-btn[data-tf]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tf-btn[data-tf]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.tf = btn.dataset.tf;
+      drawCapChart();
+    });
+  });
+
+  document.querySelectorAll('.coin-tf-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.coin-tf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.coinTf = btn.dataset.cointf;
+      drawBtcChart();
+    });
+  });
+
+  document.querySelectorAll('.sort-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.sort;
+      if (state.sortKey === key) {
+        state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        state.sortKey = key;
+        state.sortDir = key === 'rank' || key === 'name' ? 'asc' : 'desc';
+      }
+      document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTable();
+    });
+  });
+
+  document.querySelectorAll('.chain-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.chain-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const chain = btn.dataset.chain;
+      document.querySelectorAll('.nft-card').forEach(card => {
+        card.style.display = (chain === 'All' || card.dataset.chain === chain) ? '' : 'none';
+      });
+    });
+  });
+
+  document.querySelectorAll('.nft-sim-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const added = btn.classList.toggle('added');
+      btn.textContent = added ? 'Added to Portfolio ✓' : 'Simulate Buy';
+    });
+  });
+
+  // Init
+  renderLists();
+  renderTable();
+  drawCapChart();
+  drawBtcChart();
+}
