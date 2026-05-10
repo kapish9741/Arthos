@@ -961,3 +961,53 @@
     margin-top: 2px;
   }
 
+  .home-j .feature-check svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  /* Coin Page Interactive Card */
+  .home-j .coin-detail-card {
+    background: var(--ground-panel);
+    border: 1px solid var(--border-panel);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+
+  .home-j .coin-detail-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .home-j .coin-detail-price {
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -0.6px;
+    color: var(--ink-primary);
+    margin-top: 6px;
+  }
+
+  .home-j .coin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .home-j .stat-tile {
+    background: var(--ground-band);
+    border: 1px solid var(--border-row);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+  }
+
+  .home-j .stat-tile-label {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
