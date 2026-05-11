@@ -1,9 +1,10 @@
 "use client"
 
 import type React from "react"
-import { useEffect, useRef } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { motion, type Variants } from "framer-motion"
 import * as THREE from "three"
-import { ArrowRight, Search, Bell, Settings } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 type LaserFlowProps = {
     className?: string
@@ -589,9 +590,45 @@ const LaserFlow: React.FC<LaserFlowProps> = ({
     return <div ref={mountRef} className={`w-full h-full relative ${className || ""}`} style={style} />
 }
 
-export function LaserHero() {
+const EASE = [0.16, 1, 0.3, 1] as const
+
+const heroStagger: Variants = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.12, delayChildren: 0.25 } },
+}
+
+const heroItem: Variants = {
+    hidden: { opacity: 0, y: 28, filter: "blur(6px)" },
+    show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.9, ease: EASE } },
+}
+
+// `preview` renders under the hero copy, where the laser's flare lands on its top edge.
+export function LaserHero({ preview }: { preview?: React.ReactNode }) {
+    const sectionRef = useRef<HTMLElement>(null)
+    const previewRef = useRef<HTMLDivElement>(null)
+    // The flare sits at the canvas centre plus this offset (a fraction of the height),
+    // so aim it at the preview's top edge and keep it there as the layout changes.
+    const [beamOffset, setBeamOffset] = useState(0)
+
+    useLayoutEffect(() => {
+        const section = sectionRef.current
+        const target = previewRef.current
+        if (!section || !target) return
+        const update = () => {
+            const height = section.offsetHeight
+            if (!height) return
+            const next = 0.5 - target.offsetTop / height
+            setBeamOffset((current) => (Math.abs(current - next) > 0.0005 ? next : current))
+        }
+        update()
+        const observer = new ResizeObserver(update)
+        observer.observe(section)
+        observer.observe(target)
+        return () => observer.disconnect()
+    }, [])
+
     return (
-        <section className="relative min-h-screen flex flex-col overflow-hidden bg-black w-full">
+        <section ref={sectionRef} className="relative min-h-screen flex flex-col overflow-hidden bg-black w-full">
             {/* Glassmorphic Navbar */}
             <nav className="relative z-20 w-full">
                 <div className="absolute inset-0 bg-black/20 backdrop-blur-md border-b border-red-900/20 rounded-b-xl"></div>
