@@ -630,7 +630,12 @@ export function LaserHero({ preview }: { preview?: React.ReactNode }) {
     return (
         <section ref={sectionRef} className="relative min-h-screen flex flex-col overflow-hidden bg-black w-full">
             {/* Glassmorphic Navbar */}
-            <nav className="relative z-20 w-full">
+            <motion.nav
+                className="relative z-20 w-full"
+                initial={{ opacity: 0, y: -16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: EASE }}
+            >
                 <div className="absolute inset-0 bg-black/20 backdrop-blur-md border-b border-red-900/20 rounded-b-xl"></div>
                 <div className="relative xl:max-w-7xl max-w-6xl mx-auto py-4 lg:px-0 px-6">
                     <div className="flex items-center justify-between">
@@ -641,13 +646,13 @@ export function LaserHero({ preview }: { preview?: React.ReactNode }) {
 
                         {/* Navigation Links */}
                         <div className="hidden md:flex items-center gap-8">
-                            <a href="#" className="text-gray-300 hover:text-white transition-colors">
+                            <a href="#markets" className="text-gray-300 hover:text-white transition-colors">
                                 About
                             </a>
-                            <a href="#" className="text-gray-300 hover:text-white transition-colors">
+                            <a href="#nfts" className="text-gray-300 hover:text-white transition-colors">
                                 Work
                             </a>
-                            <a href="#" className="text-gray-300 hover:text-white transition-colors">
+                            <a href="#signup" className="text-gray-300 hover:text-white transition-colors">
                                 Pricing
                             </a>
                             <a href="/login" className="text-gray-300 hover:text-white transition-colors">
