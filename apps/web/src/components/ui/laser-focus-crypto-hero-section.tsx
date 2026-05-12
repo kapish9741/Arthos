@@ -707,17 +707,17 @@ export function LaserHero({ preview }: { preview?: React.ReactNode }) {
                     <motion.div variants={heroItem} className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-stone-800/50 pr-3 backdrop-blur-sm border border-stone-600/30 mb-8">
                         <span className="px-2 py-0.5 bg-red-500 text-red-100 text-xs font-bold rounded-full">New</span>
                         <span className="text-sm text-gray-300 tracking-tight">The Future of Crypto Trading is Here</span>
-                    </div>
+                    </motion.div>
 
                     {/* Main Headline */}
-                    <h1 className="text-5xl md:text-7xl font-bold text-balance mb-6 text-white leading-tight">
+                    <motion.h1 variants={heroItem} className="text-5xl md:text-7xl font-bold text-balance mb-6 text-white leading-tight">
                         Own Your Crypto Journey
                         <br />
                         <span className="text-gray-300">with One Dashboard</span>
-                    </h1>
+                    </motion.h1>
 
                     {/* Subheadline */}
-                    <p className="text-xl text-gray-300 text-balance mb-12 max-w-2xl leading-relaxed">
+                    <motion.p variants={heroItem} className="text-xl text-gray-300 text-balance mb-12 max-w-2xl leading-relaxed">
                         Track real-time prices, manage your portfolio, and trade seamlessly — all in one fast, secure, and intuitive
                         platform
                     </p>
