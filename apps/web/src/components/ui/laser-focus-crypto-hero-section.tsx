@@ -720,9 +720,9 @@ export function LaserHero({ preview }: { preview?: React.ReactNode }) {
                     <motion.p variants={heroItem} className="text-xl text-gray-300 text-balance mb-12 max-w-2xl leading-relaxed">
                         Track real-time prices, manage your portfolio, and trade seamlessly — all in one fast, secure, and intuitive
                         platform
-                    </p>
+                    </motion.p>
 
-                    <div className="flex flex-col sm:flex-row gap-4 mb-16">
+                    <motion.div variants={heroItem} className="flex flex-col sm:flex-row gap-4 mb-16">
                         <a href="/signup" className="bg-white text-black hover:bg-gray-100 px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 flex items-center justify-center gap-2">
                             Start Now
                             <ArrowRight className="w-5 h-5" />
@@ -731,196 +731,21 @@ export function LaserHero({ preview }: { preview?: React.ReactNode }) {
                         <button className="border border-gray-600 bg-transparent hover:bg-gray-900/50 text-white px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300">
                             Contact Us
                         </button>
-                    </div>
-                </div>
+                    </motion.div>
+                </motion.div>
             </div>
 
-            <div className="relative z-10 lg:px-0 px-6 pb-8">
-                <div className="xl:max-w-7xl max-w-6xl  mx-auto w-full">
-                    <div className="bg-black/90 backdrop-blur-xl rounded-xl border border-stone-800/50 overflow-hidden">
-                        {/* Dashboard Header */}
-                        <div className="flex items-center justify-between p-6 border-b border-gray-800/50">
-                            <div className="flex items-center gap-8">
-                                <span className="text-xl font-bold text-white">Crypto </span>
-                                <div className="flex items-center gap-6">
-                                    <button className="text-white font-medium">Trade</button>
-                                    <button className="text-gray-400 hover:text-white">Portfolio</button>
-                                    <button className="text-gray-400 hover:text-white">Balance</button>
-                                    <button className="text-gray-400 hover:text-white">Transaction History</button>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-4">
-                                <Search className="w-5 h-5 text-gray-400" />
-                                <Bell className="w-5 h-5 text-gray-400" />
-                                <Settings className="w-5 h-5 text-gray-400" />
-                            </div>
-                        </div>
-
-                        {/* Trading Interface */}
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 p-6">
-                            {/* Left Panel - Market Data */}
-                            <div className="lg:col-span-1 space-y-4">
-                                <div className="flex items-center justify-between mb-4">
-                                    <div className="flex items-center gap-2">
-                                        <span className="text-sm text-gray-400">Favorit</span>
-                                        <span className="text-sm text-gray-400">Market</span>
-                                    </div>
-                                </div>
-
-                                {/* Featured Crypto */}
-                                <div className="bg-gray-900/50 rounded-lg p-4 border border-orange-500/20">
-                                    <div className="flex items-center gap-3 mb-3">
-                                        <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
-                                            <span className="text-white font-bold text-sm">₿</span>
-                                        </div>
-                                        <div>
-                                            <div className="text-white font-medium">BTC/USDT</div>
-                                            <div className="text-xs text-gray-400">POW Vol ⚡</div>
-                                        </div>
-                                    </div>
-                                    <div className="text-2xl font-bold text-white mb-1">70,883.00</div>
-                                    <div className="text-green-400 text-sm">+3,999.21 +5.98%</div>
-                                    <div className="grid grid-cols-4 gap-2 mt-3 text-xs text-gray-400">
-                                        <div>
-                                            24h Change
-                                            <br />
-                                            <span className="text-green-400">+5.98%</span>
-                                        </div>
-                                        <div>
-                                            24h High
-                                            <br />
-                                            <span className="text-white">71,979.00</span>
-                                        </div>
-                                        <div>
-                                            24h Low
-                                            <br />
-                                            <span className="text-white">66,750.00</span>
-                                        </div>
-                                        <div>
-                                            24h Volume(BTC)
-                                            <br />
-                                            <span className="text-white">63,218.40</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Crypto List */}
-                                <div className="space-y-2">
-                                    {[
-                                        { symbol: "BTC", name: "Bitcoin", price: "$71,130.00", change: "+6.60%", positive: true },
-                                        { symbol: "ETH", name: "Ethereum", price: "$3,667.50", change: "+18.66%", positive: true },
-                                        { symbol: "USDT", name: "Tether", price: "$1.00", change: "+0.03%", positive: true },
-                                        { symbol: "BNB", name: "BNB", price: "$624.40", change: "+9.52%", positive: true },
-                                        { symbol: "SOL", name: "Solana", price: "$1.00", change: "+1.82%", positive: true },
-                                        { symbol: "XRP", name: "Ripple", price: "$0.5401", change: "+5.12%", positive: true },
-                                    ].map((crypto, i) => (
-                                        <div key={i} className="flex items-center justify-between py-2 px-3 hover:bg-gray-900/30 rounded">
-                                            <div className="flex items-center gap-3">
-                                                <div
-                                                    className={`w-2 h-2 rounded-full ${crypto.positive ? "bg-green-400" : "bg-red-400"}`}
-                                                ></div>
-                                                <div>
-                                                    <div className="text-white text-sm font-medium">{crypto.symbol}</div>
-                                                    <div className="text-gray-400 text-xs">{crypto.name}</div>
-                                                </div>
-                                            </div>
-                                            <div className="text-right">
-                                                <div className="text-white text-sm">{crypto.price}</div>
-                                                <div className={`text-xs ${crypto.positive ? "text-green-400" : "text-red-400"}`}>
-                                                    {crypto.change}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-
-                            {/* Center Panel - Chart */}
-                            <div className="lg:col-span-1">
-                                <div className="bg-gray-900/50 rounded-lg p-4 h-80">
-                                    <div className="flex items-center justify-between mb-4">
-                                        <div className="flex items-center gap-4">
-                                            <span className="text-white font-medium">BTC/USD</span>
-                                            <div className="flex gap-2 text-xs">
-                                                <button className="text-gray-400 hover:text-white">1s</button>
-                                                <button className="text-gray-400 hover:text-white">15m</button>
-                                                <button className="text-white bg-gray-700 px-2 py-1 rounded">1H</button>
-                                                <button className="text-gray-400 hover:text-white">4H</button>
-                                                <button className="text-gray-400 hover:text-white">1D</button>
-                                                <button className="text-gray-400 hover:text-white">1W</button>
-                                            </div>
-                                        </div>
-
-                                        {/* Simplified Chart Visualization */}
-                                        <div className="relative h-48 bg-black/50 rounded">
-                                            <div className="absolute inset-0 flex items-end justify-center">
-                                                <div className="flex items-end gap-1 h-full w-full px-4">
-                                                    {Array.from({ length: 50 }, (_, i) => {
-                                                        const height = Math.random() * 80 + 20
-                                                        const isGreen = Math.random() > 0.4
-                                                        return (
-                                                            <div
-                                                                key={i}
-                                                                className={`w-1 ${isGreen ? "bg-green-500" : "bg-red-500"} opacity-80`}
-                                                                style={{ height: `${height}%` }}
-                                                            />
-                                                        )
-                                                    })}
-                                                </div>
-                                            </div>
-                                            <div className="absolute top-4 left-4 text-white text-lg font-bold">415000.00</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Right Panel - Order Book */}
-                            <div className="lg:col-span-1">
-                                <div className="bg-gray-900/50 rounded-lg p-4">
-                                    <div className="flex items-center justify-between mb-4">
-                                        <span className="text-white font-medium">Order Book</span>
-                                        <div className="flex gap-2">
-                                            <button className="text-green-400 text-sm">Buy Order</button>
-                                            <button className="text-red-400 text-sm">Sell Order</button>
-                                        </div>
-                                    </div>
-
-                                    <div className="space-y-1 text-xs">
-                                        <div className="grid grid-cols-3 gap-2 text-gray-400 mb-2">
-                                            <span>Price(USDT)</span>
-                                            <span>Amount(BTC)</span>
-                                            <span>Total</span>
-                                        </div>
-
-                                        {/* Sell Orders */}
-                                        {Array.from({ length: 8 }, (_, i) => (
-                                            <div key={`sell-${i}`} className="grid grid-cols-3 gap-2 text-red-400">
-                                                <span>70902.00</span>
-                                                <span>0.07840</span>
-                                                <span>5,559.36640</span>
-                                            </div>
-                                        ))}
-
-                                        {/* Current Price */}
-                                        <div className="py-2 text-center border-y border-gray-700">
-                                            <span className="text-green-400 font-bold">70900.00</span>
-                                        </div>
-
-                                        {/* Buy Orders */}
-                                        {Array.from({ length: 8 }, (_, i) => (
-                                            <div key={`buy-${i}`} className="grid grid-cols-3 gap-2 text-green-400">
-                                                <span>70900.01</span>
-                                                <span>0.36855</span>
-                                                <span>26,132.41</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            {preview && (
+                <motion.div
+                    ref={previewRef}
+                    className="relative z-10"
+                    initial={{ opacity: 0, y: 90 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1.2, delay: 0.75, ease: EASE }}
+                >
+                    {preview}
+                </motion.div>
+            )}
 
             {/* Gradient Overlay */}
             <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/60 via-transparent to-black/40 pointer-events-none" />
