@@ -666,13 +666,18 @@ export function LaserHero({ preview }: { preview?: React.ReactNode }) {
                         </a>
                     </div>
                 </div>
-            </nav>
+            </motion.nav>
 
-            <div className="absolute inset-0 z-0">
+            <motion.div
+                className="absolute inset-0 z-0"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1.6, ease: "easeOut" }}
+            >
                 <LaserFlow
                     color="#FF4444"
                     horizontalBeamOffset={0.3}
-                    verticalBeamOffset={0.0}
+                    verticalBeamOffset={beamOffset}
                     flowSpeed={0.35}
                     verticalSizing={33.8}
                     horizontalSizing={0.5}
@@ -688,13 +693,18 @@ export function LaserHero({ preview }: { preview?: React.ReactNode }) {
                     mouseTiltStrength={0}
                     className="w-full h-full"
                 />
-            </div>
+            </motion.div>
             <div className="absolute top-4 left-2 h-40 w-40 rounded-full bg-[#FF4444]/80 blur-[200px]"></div>
 
             {/* Hero Content */}
             <div className="relative z-10 flex-1 flex flex-col justify-center pt-20 pb-16">
-                <div className="xl:max-w-7xl max-w-6xl  w-full mx-auto lg:px-0 px-6">
-                    <div className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-stone-800/50 pr-3 backdrop-blur-sm border border-stone-600/30 mb-8">
+                <motion.div
+                    className="xl:max-w-7xl max-w-6xl  w-full mx-auto lg:px-0 px-6"
+                    variants={heroStagger}
+                    initial="hidden"
+                    animate="show"
+                >
+                    <motion.div variants={heroItem} className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-stone-800/50 pr-3 backdrop-blur-sm border border-stone-600/30 mb-8">
                         <span className="px-2 py-0.5 bg-red-500 text-red-100 text-xs font-bold rounded-full">New</span>
                         <span className="text-sm text-gray-300 tracking-tight">The Future of Crypto Trading is Here</span>
                     </div>
