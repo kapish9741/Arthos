@@ -20,4 +20,11 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // Vendored WebGL effects (landing laser, auth dot field) pass loosely typed shader uniforms.
+    files: ['src/components/ui/laser-focus-crypto-hero-section.tsx', 'src/components/blocks/sign-in-flow-1.tsx'],
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'off',
+    },
+  },
 ])
