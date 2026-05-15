@@ -103,8 +103,8 @@ const SignupPage = () => {
               animationSpeed={4}
               containerClassName="bg-black"
               colors={[
-                [255, 255, 255],
-                [255, 255, 255],
+                [255, 68, 68],
+                [255, 68, 68],
               ]}
               dotSize={6}
               reverse={true}
@@ -117,8 +117,6 @@ const SignupPage = () => {
       </div>
 
       <div className="relative z-10 flex flex-col flex-1">
-        <MiniNavbar />
-
         <div className="flex flex-1 flex-col lg:flex-row">
           <div className="flex-1 flex flex-col justify-center items-center">
             <div className="w-full mt-[150px] max-w-sm">
