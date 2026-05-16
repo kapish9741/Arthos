@@ -133,6 +133,7 @@ const SignupPage = () => {
                     <div className="space-y-1">
                       <h1 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-white">Create Account</h1>
                       <p className="text-[1.8rem] text-white/70 font-light">Join us today</p>
+                      <LaserRay className="max-w-[260px] mx-auto !mt-5" delay={0.5} />
                     </div>
 
                     <div className="space-y-4">
@@ -237,8 +238,8 @@ const SignupPage = () => {
                       transition={{ duration: 0.5, delay: 0.5 }}
                       className="py-10"
                     >
-                      <div className="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-white to-white/70 flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-black" viewBox="0 0 20 20" fill="currentColor">
+                      <div className="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-[#FF4444] to-red-800 shadow-[0_0_40px_rgba(255,68,68,0.45)] flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-white" viewBox="0 0 20 20" fill="currentColor">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                         </svg>
                       </div>
@@ -260,7 +261,7 @@ const SignupPage = () => {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
