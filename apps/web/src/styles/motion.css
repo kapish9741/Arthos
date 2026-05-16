@@ -1,0 +1,34 @@
+/* Laser ray: the landing page's red beam as a reusable divider (see components/LaserRay.tsx).
+   Plain class names so it works on both the Tailwind pages and inside the app's .tk shell. */
+.laser-ray {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.laser-ray-line {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    rgba(255, 68, 68, 0) 0%,
+    rgba(255, 68, 68, 0.35) 18%,
+    rgba(255, 68, 68, 0.95) 50%,
+    rgba(255, 68, 68, 0.35) 82%,
+    rgba(255, 68, 68, 0) 100%
+  );
+  box-shadow: 0 0 14px 1px rgba(255, 68, 68, 0.65), 0 0 36px 2px rgba(240, 0, 0, 0.35);
+  transform-origin: center;
+}
+
+.laser-ray-spark {
+  position: absolute;
+  top: -1px;
+  width: 120px;
+  height: 3px;
+  margin-left: -60px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.95) 0%, rgba(255, 120, 120, 0.7) 35%, rgba(255, 68, 68, 0) 75%);
+  filter: blur(0.5px);
+}
