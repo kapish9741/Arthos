@@ -62,3 +62,6 @@ export function useHomeMotion() {
       })
     }
 
+    return () => stops.forEach((stop) => stop())
+  }, [])
+}
