@@ -15,7 +15,12 @@ const HomePage = () => {
     }
   }, [navigate]);
 
-  return <LaserHero />;
+  return (
+    <div className="bg-black">
+      <LaserHero preview={<HomePreview />} />
+      <HomeSections />
+    </div>
+  );
 };
 
 export default HomePage;
