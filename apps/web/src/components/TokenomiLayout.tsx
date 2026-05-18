@@ -15,26 +15,36 @@ export default function TokenomiLayout() {
   }, [pathname])
 
   return (
-    <div className="tk" data-theme={choice ?? undefined}>
+    <div className="tk">
       <PortfolioProvider>
-        <Navbar />
-        <main>
-          <Outlet />
-        </main>
-        <footer className="app-footer">
-          <div className="container">
-            <p className="footer-text">
-              Market data from{' '}
-              <a href="https://www.coingecko.com/" target="_blank" rel="noreferrer">
-                CoinGecko
-              </a>
-              , NFT data from{' '}
-              <a href="https://opensea.io/" target="_blank" rel="noreferrer">
-                OpenSea
-              </a>
-              . NFT purchases are simulated. Not financial advice.
-            </p>
+        <div className="j-laser-backdrop">
+          <div className="j-laser-glow-clip" aria-hidden="true">
+            <div className="j-laser-glow" />
           </div>
+          <Navbar />
+          <LaserRay delay={0.1} />
+        </div>
+        <main>
+          {/* Keyed by route so every page (and every refresh) fades and rises in. */}
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Outlet />
+          </motion.div>
+        </main>
+        <footer className="j-container j-footer">
+          Powered by{' '}
+          <a href="https://www.coingecko.com/" target="_blank" rel="noreferrer">
+            CoinGecko
+          </a>{' '}
+          and{' '}
+          <a href="https://opensea.io/" target="_blank" rel="noreferrer">
+            OpenSea
+          </a>
+          {' '}· NFT purchases are simulated · Not financial advice
         </footer>
       </PortfolioProvider>
     </div>
