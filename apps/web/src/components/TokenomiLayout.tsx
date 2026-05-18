@@ -1,14 +1,14 @@
 import { useEffect } from 'react'
+import { motion } from 'framer-motion'
 import { Outlet, useLocation } from 'react-router-dom'
 import { PortfolioProvider } from '@/context/PortfolioContext'
-import { useTheme } from '@/context/ThemeContext'
+import LaserRay from './LaserRay'
 import Navbar from './navbar/Navbar'
 
-// Shell for every signed-in page. The `.tk` wrapper scopes the Tokenomi design system
-// (src/styles/tokenomi.css) so it doesn't touch the Tailwind landing and auth pages.
+// Shell for every signed-in page. The `.tk` wrapper scopes the app's design system
+// (src/styles/tokenomi.css + markets.css) so it doesn't touch the Tailwind landing and auth pages.
 export default function TokenomiLayout() {
   const { pathname } = useLocation()
-  const { choice } = useTheme()
 
   useEffect(() => {
     window.scrollTo(0, 0)
