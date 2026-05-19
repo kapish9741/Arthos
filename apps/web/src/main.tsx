@@ -9,7 +9,6 @@ import './styles/markets.css'
 import './styles/motion.css'
 import App from './App.tsx'
 import { CurrencyProvider } from './context/CurrencyContext'
-import { ThemeProvider } from './context/ThemeContext'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -31,11 +30,12 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <ThemeProvider>
+        {/* Animations follow the visitor's "reduce motion" system setting. */}
+        <MotionConfig reducedMotion="user">
           <CurrencyProvider>
             <App />
           </CurrencyProvider>
-        </ThemeProvider>
+        </MotionConfig>
       </BrowserRouter>
     </QueryClientProvider>
   </StrictMode>,
