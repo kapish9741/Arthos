@@ -58,12 +58,23 @@ All routes except signup and login need an `Authorization: Bearer <token>` heade
 | `/api/nfts/nft/:chain/:contract/:tokenId/listing` | GET | Best listing and its price |
 | `/api/nfts/buy` | POST | Simulated purchase (`{ chain, contract, tokenId }`) |
 
-When `OPENSEA_API_KEY` isn't set, the `/api/nfts/*` routes return `503 { code: "OPENSEA_KEY_MISSING" }` and the NFT pages explain how to add the key.
+When `OPENSEA_API_KEY` isn't set in `apps/api/.env`, the `/api/nfts/*` routes return `503 { code: "OPENSEA_KEY_MISSING" }` and the NFT pages explain how to add the key.
+
+## Repository layout
+
+This is a [Turborepo](https://turborepo.com) monorepo using npm workspaces.
+
+```
+apps/
+  web/   @arthos/web  React + Vite frontend (deployed on Vercel)
+  api/   @arthos/api  Express + Prisma API (deployed on Render)
+turbo.json            task pipeline (dev, build, lint, test, db:push)
+```
 
 ## Getting started
 
 ### Prerequisites
-- Node.js v18+
+- Node.js v18+ (npm 10)
 - A Postgres database (e.g. a free NeonDB project)
 - Optional: an [OpenSea API key](https://docs.opensea.io/reference/api-keys) for the NFT pages, and a free [CoinGecko Demo key](https://www.coingecko.com/en/api) for higher rate limits
 
