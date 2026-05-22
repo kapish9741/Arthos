@@ -98,19 +98,12 @@ VITE_COINGECKO_API_KEY=optional_demo_key
 ### Run locally
 
 ```bash
-# Backend
-cd Backend
-npm install
-npm run db:push   # create/update the database tables from prisma/schema.prisma
-npm run dev
-
-# Frontend (in another terminal)
-cd Frontend
-npm install
-npm run dev
+npm install        # installs every app from the repo root
+npm run db:push    # create/update the database tables from apps/api/prisma/schema.prisma
+npm run dev        # starts the API (8080) and the web app (5173) together
 ```
 
-Then open http://localhost:5173.
+### Scripts (run from the repo root)
 
 ### Scripts
 
