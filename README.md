@@ -105,17 +105,20 @@ npm run dev        # starts the API (8080) and the web app (5173) together
 
 ### Scripts (run from the repo root)
 
-### Scripts
+| Command | What it does |
+|---------|--------------|
+| `npm run dev` | Start both apps with live reload |
+| `npm run build` | Generate the Prisma client and build the web app into `apps/web/dist` |
+| `npm run lint` | Lint the web app |
+| `npm test` | Run the web app's unit tests (Vitest) |
+| `npm run db:push` | Sync the database schema |
 
-| Where | Command | What it does |
-|-------|---------|--------------|
-| Backend | `npm run dev` | Start the API with auto-reload |
-| Backend | `npm start` | Generate the Prisma client and start the API |
-| Backend | `npm run db:push` | Sync the database schema |
-| Frontend | `npm run dev` | Start the dev server |
-| Frontend | `npm run build` | Type-check and build into `dist` |
-| Frontend | `npm test` | Run unit tests (Vitest) |
-| Frontend | `npm run lint` | Run ESLint |
+Run a single app with a filter, e.g. `npx turbo run dev --filter=@arthos/api`.
+
+## Deployment
+
+- **Render (API):** Root Directory `apps/api`, Build Command `npm install`, Start Command `npm start`. Set `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN` and `OPENSEA_API_KEY` in the service's Environment settings.
+- **Vercel (web):** Root Directory `apps/web` (Vite is detected automatically). Set `VITE_API_URL` to the Render URL + `/api`.
 
 ## License
 
