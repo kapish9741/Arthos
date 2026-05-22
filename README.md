@@ -80,7 +80,7 @@ turbo.json            task pipeline (dev, build, lint, test, db:push)
 
 ### Environment variables
 
-**`Backend/.env`:**
+**`apps/api/.env`** (copy from `apps/api/.env.example`):
 ```env
 DATABASE_URL=your_postgres_url
 JWT_SECRET=a_long_random_string
@@ -89,7 +89,7 @@ PORT=8080
 OPENSEA_API_KEY=your_opensea_key
 ```
 
-**`Frontend/.env`:**
+**`apps/web/.env.local`** for local development:
 ```env
 VITE_API_URL=http://localhost:8080/api
 VITE_COINGECKO_API_KEY=optional_demo_key
