@@ -15,6 +15,8 @@ app.use(cors({
     'http://localhost:5174',
     'https://artshos.vercel.app',
     'https://arsthos.vercel.app',
+    // Extra allowed origins, comma-separated (e.g. a custom frontend domain).
+    ...(process.env.CORS_ORIGINS || '').split(',').map((origin) => origin.trim()).filter(Boolean),
   ],
   credentials: true
 }));
