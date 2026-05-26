@@ -32,7 +32,7 @@ React (Vite) ──► CoinGecko API              (coin prices, charts, search)
 | **Database** | Postgres (NeonDB) |
 | **Auth** | JWT + bcrypt |
 | **Data** | CoinGecko (coins), OpenSea API v2 (NFTs) |
-| **Hosting** | Vercel (frontend), Render/Railway (backend) |
+| **Hosting** | Vercel (frontend and API) |
 
 ## API
 
@@ -67,7 +67,7 @@ This is a [Turborepo](https://turborepo.com) monorepo using npm workspaces.
 ```
 apps/
   web/   @arthos/web  React + Vite frontend (deployed on Vercel)
-  api/   @arthos/api  Express + Prisma API (deployed on Render)
+  api/   @arthos/api  Express + Prisma API (deployed on Vercel)
 turbo.json            task pipeline (dev, build, lint, test, db:push)
 ```
 
@@ -117,8 +117,10 @@ Run a single app with a filter, e.g. `npx turbo run dev --filter=@arthos/api`.
 
 ## Deployment
 
-- **Render (API):** Root Directory `apps/api`, Build Command `npm install`, Start Command `npm start`. Set `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN` and `OPENSEA_API_KEY` in the service's Environment settings.
-- **Vercel (web):** Root Directory `apps/web` (Vite is detected automatically). Set `VITE_API_URL` to the Render URL + `/api`.
+Both apps deploy to Vercel as separate projects.
+
+- **API (`arthos-api`, https://arthos-api.vercel.app):** Root Directory `apps/api`. `apps/api/vercel.json` selects the Express preset, so the app in `index.js` runs as a serverless function (it only calls `listen()` when started locally). Set `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN` and `OPENSEA_API_KEY` in the project's Environment Variables; add `CORS_ORIGINS` (comma-separated) for any extra frontend domains. Local `.env` files are never uploaded (`apps/api/.vercelignore`).
+- **Web (`arthos`, https://artshos.vercel.app):** Root Directory `apps/web` (Vite is detected automatically). Set `VITE_API_URL` to `https://arthos-api.vercel.app/api`.
 
 ## License
 
