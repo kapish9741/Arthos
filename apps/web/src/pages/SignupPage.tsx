@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CanvasRevealEffect } from "@/components/blocks/sign-in-flow-1";
 import LaserRay from "@/components/LaserRay";
+import LogoMark from "@/components/LogoMark";
 import { useNavigate } from "react-router-dom";
 import { apiErrorMessage, authApi } from "@/lib/api";
 
@@ -131,6 +132,9 @@ const SignupPage = () => {
                     className="space-y-6 text-center"
                   >
                     <div className="space-y-1">
+                      <a href="/" aria-label="Arthos home" className="inline-block mb-3">
+                        <LogoMark size={48} />
+                      </a>
                       <h1 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-white">Create Account</h1>
                       <p className="text-[1.8rem] text-white/70 font-light">Join us today</p>
                       <LaserRay className="max-w-[260px] mx-auto !mt-5" delay={0.5} />

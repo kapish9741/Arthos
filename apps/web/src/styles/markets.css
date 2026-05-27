@@ -146,6 +146,13 @@
   min-width: 0;
 }
 
+.tk .j-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+
 .tk .j-wordmark {
   display: inline-flex;
   align-items: flex-start;

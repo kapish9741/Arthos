@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import LaserRay from "@/components/LaserRay";
+import LogoMark from "@/components/LogoMark";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { apiErrorMessage, authApi } from "../../lib/api";
 
@@ -445,6 +446,9 @@ export const SignInPage = ({ className }: SignInPageProps) => {
                     className="space-y-6 text-center"
                   >
                     <div className="space-y-1">
+                      <a href="/" aria-label="Arthos home" className="inline-block mb-3">
+                        <LogoMark size={48} />
+                      </a>
                       <h1 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-white">Welcome Back</h1>
                       <p className="text-[1.8rem] text-white/70 font-light">Sign in to continue</p>
                       <LaserRay className="max-w-[260px] mx-auto !mt-5" delay={0.5} />

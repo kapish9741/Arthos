@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { motion, type Variants } from "framer-motion"
 import * as THREE from "three"
 import { ArrowRight } from "lucide-react"
+import LogoMark from "@/components/LogoMark"
 
 type LaserFlowProps = {
     className?: string
@@ -640,7 +641,8 @@ export function LaserHero({ preview }: { preview?: React.ReactNode }) {
                 <div className="relative xl:max-w-7xl max-w-6xl mx-auto py-4 lg:px-0 px-6">
                     <div className="flex items-center justify-between">
                         {/* Logo */}
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2.5">
+                            <LogoMark size={30} />
                             <span className="text-2xl font-bold text-white">Arthos</span>
                         </div>
 

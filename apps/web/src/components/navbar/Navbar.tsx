@@ -6,6 +6,7 @@ import type { CurrencyCode } from '@/types/coingecko'
 import { CURRENCIES } from '@/utils/format'
 import CoinSearch from '../CoinSearch'
 import Icon from '../Icon'
+import LogoMark from '../LogoMark'
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) => `j-nav-link ${isActive ? 'active' : ''}`
 
@@ -25,8 +26,11 @@ const Navbar = () => {
     <header className="j-container">
       <nav className="j-topbar" aria-label="Primary">
         <div className="j-topbar-left">
-          <Link to="/markets" className="j-wordmark" aria-label="Arthos Home">
-            ARTHOS<span className="j-wordmark-dot" aria-hidden="true" />
+          <Link to="/markets" className="j-brand" aria-label="Arthos Home">
+            <LogoMark size={22} />
+            <span className="j-wordmark">
+              ARTHOS<span className="j-wordmark-dot" aria-hidden="true" />
+            </span>
           </Link>
           <div className="j-nav-links">
             <NavLink to="/markets" className={navLinkClass}>
