@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="apps/web/public/logo.svg" alt="Arthos" width="320">
+</p>
+
 # Arthos – Crypto & NFT Platform
 
 > Live crypto markets, a watchlist, a portfolio tracker and an OpenSea-powered NFT marketplace, all behind one account.
