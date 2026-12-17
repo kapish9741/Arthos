@@ -2,6 +2,15 @@
   <img src="apps/web/public/logo.svg" alt="Arthos" width="320">
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-000?logo=react&logoColor=FF4444" alt="React 19">
+  <img src="https://img.shields.io/badge/Vite-7-000?logo=vite&logoColor=FF4444" alt="Vite 7">
+  <img src="https://img.shields.io/badge/Express-5-000?logo=express&logoColor=FF4444" alt="Express 5">
+  <img src="https://img.shields.io/badge/Prisma-Postgres-000?logo=prisma&logoColor=FF4444" alt="Prisma + Postgres">
+  <img src="https://img.shields.io/badge/Turborepo-monorepo-000?logo=turborepo&logoColor=FF4444" alt="Turborepo">
+  <img src="https://img.shields.io/badge/Vercel-deployed-000?logo=vercel&logoColor=FF4444" alt="Deployed on Vercel">
+</p>
+
 # Arthos – Crypto & NFT Platform
 
 > Live crypto markets, a watchlist, a portfolio tracker and an OpenSea-powered NFT marketplace, all behind one account.
